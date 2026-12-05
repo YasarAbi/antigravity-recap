@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AntiGravity Recap 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-theater: #0b0b0e;
+      --bg-stage: #17171a;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-strong: rgba(255, 255, 255, 0.095);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #faf8f5;
+      --muted: rgba(250, 248, 245, 0.64);
+      --dim: rgba(250, 248, 245, 0.36);
+
+      /* Dynamic Thermal Palette (updated per chapter) */
+      --t1: #ff6b4a;
+      --t2: #5eead4;
+      --t3: #a78bfa;
+
+      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg-theater);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    body.overview-mode {
+      overflow-y: auto;
+      overflow-x: hidden;
+      height: auto;
+    }
+
+    /* Ambient Theater Halo behind 9:16 phone frame on Desktop */
+    .theater-glow {
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--t1) 24%, transparent), transparent 46%),
+        radial-gradient(circle at 74% 75%, color-mix(in srgb, var(--t2) 22%, transparent), transparent 48%),
+        radial-gradient(circle at 55% 45%, color-mix(in srgb, var(--t3) 14%, transparent), transparent 55%);
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.9s ease;
+    }
+
+    /* Outer Shell */
+    .shell {
+      position: relative;
+      z-index: 1;
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px 16px;
+      gap: 10px;
+    }
+
+    body.overview-mode .shell {
+      height: auto;
+      min-height: 100dvh;
+      justify-content: flex-start;
+      padding: 16px 16px 64px;
+    }
+
+    /* Top Minimal Command Bar (Outside frame on Desktop, compact floating on Mobile) */
+    .command-bar {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--t1);
+      box-shadow: 0 0 12px var(--t1);
+      transition: background 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .demo-badge {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--t2);
+      color: var(--t2);
+      letter-spacing: 0.1em;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      backdrop-filter: blur(12px);
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg button.active {
+      background: var(--text);
+      color: #111114;
+      font-weight: 700;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .chip-btn.active { border-color: var(--t2); color: var(--t2); background: color-mix(in srgb, var(--t2) 14%, transparent); }
+
+    /* ============================================================
+       9:16 VERTICAL CINEMA STORY FRAME (Mobile-First, PC-Framed)
+       ============================================================ */
+    .cinema-layout {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .side-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .side-nav-btn:hover:not(:disabled) {
+      border-color: var(--t1);
+      background: color-mix(in srgb, var(--t1) 18%, transparent);
+      transform: scale(1.06);
+    }
+
+    .side-nav-btn:disabled { opacity: 0.22; cursor: not-allowed; }
+
+    .phone-frame {
+      position: relative;
+      height: min(820px, calc(100dvh - 76px));
+      width: min(430px, calc((100dvh - 76px) * 0.5625), 96vw);
+      border-radius: 32px;
+      background: var(--bg-stage);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Live Topographic & Thermal Canvas inside the 9:16 Frame */
+    #topoCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Thermal Edge Vignette Halo (Spotify 2026 Heat-Map Rim) */
+    .thermal-rim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 95% 42% at 50% -6%, color-mix(in srgb, var(--t1) 52%, transparent), transparent 68%),
+        radial-gradient(ellipse 88% 44% at 10% 104%, color-mix(in srgb, var(--t2) 48%, transparent), transparent 65%),
+        radial-gradient(ellipse 80% 40% at 96% 96%, color-mix(in srgb, var(--t3) 44%, transparent), transparent 66%),
+        radial-gradient(circle at 50% 50%, rgba(23, 23, 26, 0.58) 0%, rgba(23, 23, 26, 0.12) 100%);
+      transition: background 0.8s ease;
+    }
+
+    /* Handcrafted Tactile Film Grain Overlay */
+    .film-grain {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.065;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Story HUD (Top Progress Bars + Audio Controls inside 9:16 frame) */
+    .story-hud {
+      position: relative;
+      z-index: 10;
+      padding: 14px 14px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .progress-rail {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .p-seg {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .p-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .p-seg.done .p-fill { width: 100%; }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(250, 248, 245, 0.82);
+    }
+
+    .hud-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 18, 22, 0.55);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hud-pill:hover { border-color: rgba(255, 255, 255, 0.4); }
+    .hud-pill.playing { border-color: var(--t2); color: var(--t2); }
+
+    /* Live Mini Equalizer Bars */
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+    }
+
+    .eq i {
+      display: block;
+      width: 2px;
+      height: 3px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 0.08s ease;
+    }
+
+    /* Story Content Area inside 9:16 Frame */
+    .story-body {
+      position: relative;
+      z-index: 6;
+      flex: 1;
+      min-height: 0;
+      padding: 12px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .story-body::-webkit-scrollbar { display: none; }
+
+    /* Choreographed Video-Style Staggered Reveals */
+    .r1, .r2, .r3, .r4 {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      animation: popIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .r1 { animation-delay: 0.04s; }
+    .r2 { animation-delay: 0.18s; }
+    .r3 { animation-delay: 0.34s; }
+    .r4 { animation-delay: 0.50s; }
+
+    @keyframes popIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Typography System */
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--t2);
+      margin-bottom: 10px;
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 6vw, 2.55rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--t1);
+    }
+
+    .mega-num {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 12vw, 4.65rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      background: linear-gradient(135deg, #ffffff 15%, var(--t2) 65%, var(--t1) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subcopy {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .glass-card {
+      background: rgba(18, 18, 22, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 16px 18px;
+    }
+
+    .stat-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-mini-lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-mini-val {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Tactile Primary Button */
+    .cta-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--text);
+      color: #111114;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 38px color-mix(in srgb, var(--t1) 35%, transparent); }
+
+    .cta-btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      padding: 12px 18px;
+      box-shadow: none;
+    }
+
+    /* Interactive Quiz Choices (Spotify 2026 Gamified Reveal) */
+    .quiz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(20, 20, 26, 0.65);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--t2);
+      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .quiz-opt .q-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--t2);
+      margin-right: 10px;
+    }
+
+    /* Thermal Ranked List */
+    .rank-list { display: flex; flex-direction: column; gap: 10px; }
+    .rank-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      gap: 8px;
+    }
+    .rank-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rank-val { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .rank-bar-bg { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; }
+    .rank-bar-fg {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--t2), var(--t1));
+    }
+
+    /* 365-Day Thermal Contribution Heatmap (52 weeks x 7 days) */
+    .heatmap-wrap {
+      display: grid;
+      grid-template-columns: repeat(52, 1fr);
+      gap: 2px;
+      margin-top: 8px;
+    }
+
+    .hm-col { display: flex; flex-direction: column; gap: 2px; }
+    .hm-cell {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .hm-1 { background: color-mix(in srgb, var(--t3) 45%, #17171a); }
+    .hm-2 { background: color-mix(in srgb, var(--t2) 65%, #17171a); }
+    .hm-3 { background: var(--t2); }
+    .hm-4 { background: var(--t1); box-shadow: 0 0 6px var(--t1); }
+
+    /* Word Stamp Cloud */
+    .stamp-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .stamp.hot {
+      border-color: var(--t1);
+      background: color-mix(in srgb, var(--t1) 20%, transparent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Ticket Stub / Boarding Pass Card (Hall of Fame) */
+    .ticket {
+      position: relative;
+      background: rgba(18, 18, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .ticket-divider {
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      margin: 12px 0;
+    }
+
+    /* ============================================================
+       3D HOLOGRAPHIC TRADING CARD (Slide 9)
+       ============================================================ */
+    .holo-scene {
+      perspective: 1100px;
+      width: 100%;
+      margin: 8px 0;
+    }
+
+    .holo-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--t1) 34%, #18181f), transparent 55%),
+        radial-gradient(circle at 85% 100%, color-mix(in srgb, var(--t2) 32%, #18181f), transparent 55%),
+        linear-gradient(155deg, #1f1f28 0%, #121217 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      overflow: hidden;
+    }
+
+    .holo-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255,255,255,0.28) 0%, rgba(167,139,250,0.14) 24%, transparent 62%);
+      mix-blend-mode: color-dodge;
+      opacity: 0.85;
+    }
+
+    .holo-foil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 22%, rgba(94,234,212,0.16) 44%, rgba(255,107,74,0.16) 54%, rgba(167,139,250,0.18) 64%, transparent 78%);
+      mix-blend-mode: overlay;
+      opacity: 0.7;
+    }
+
+    .holo-inner { position: relative; z-index: 2; }
+
+    /* Poster Studio inside 9:16 Frame */
+    .poster-preview {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 8px 0 10px;
+    }
+
+    .poster-preview canvas {
+      max-width: 100%;
+      max-height: 310px;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+    }
+
+    .opt-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .opt-pill {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+
+    .opt-pill.active {
+      border-color: var(--t2);
+      color: var(--text);
+      background: color-mix(in srgb, var(--t2) 18%, transparent);
+    }
+
+    /* Overview Bento Dashboard (Desktop / Full Scroll View) */
+    .bento-wrap {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .b-card {
+      background: rgba(23, 23, 27, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(16px);
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+
+    .hidden { display: none !important; }
+
+    /* Mobile Full-Bleed Native Video Feel */
+    @media (max-width: 560px) {
+      .shell {
+        padding: 0;
+        gap: 0;
+      }
+      .command-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(14, 14, 18, 0.86);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        justify-content: center;
+      }
+      .brand-chip { display: none; }
+      .side-nav-btn { display: none; }
+      .phone-frame {
+        width: 100vw;
+        height: calc(100dvh - 48px);
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .cinema-layout {
+        align-items: flex-start;
+      }
+      body.overview-mode .shell {
+        padding: 14px 14px 76px;
+      }
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <div class="theater-glow" id="theaterGlow"></div>
+
+  <div class="shell">
+    <!-- Minimal Utility Bar -->
+    <header class="command-bar">
+      <div class="brand-chip">
+        <span class="brand-pulse"></span>
+        <span>ANTIGRAVITY // <span id="brandYear">2026</span></span>
+        <span class="demo-badge hidden" id="demoBadge">DEMO</span>
+      </div>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Mode">
+          <button id="btnCinema" class="active">REEL</button>
+          <button id="btnBento">BENTO</button>
+        </div>
+        <div class="seg" role="group" aria-label="Language">
+          <button id="btnTr">TR</button>
+          <button id="btnEn">EN</button>
+        </div>
+        <button class="chip-btn" id="btnMusicUpload" title="Load your own MP3/WAV track">
+          <span>♪</span><span id="lblMusic">MP3</span>
+        </button>
+        <button class="chip-btn" id="btnPrivacy" title="Hide project names">
+          <span id="dotPrivacy">○</span><span id="lblPrivacy">GİZLİ</span>
+        </button>
+        <button class="chip-btn" id="btnJson" title="Load local recap JSON">
+          <span>↑</span><span>JSON</span>
+        </button>
+        <input type="file" id="inputMusic" accept="audio/*" class="hidden" />
+        <input type="file" id="inputJson" accept=".json,application/json" class="hidden" />
+      </div>
+    </header>
+
+    <!-- 9:16 Cinema Video Stage -->
+    <main class="cinema-layout" id="cinemaStage">
+      <button class="side-nav-btn" id="btnPrev" aria-label="Previous">←</button>
+
+      <div class="phone-frame" id="phoneFrame">
+        <canvas id="topoCanvas"></canvas>
+        <div class="thermal-rim"></div>
+        <div class="film-grain"></div>
+
+        <!-- Story Video HUD -->
+        <div class="story-hud">
+          <div class="progress-rail" id="progressRail"></div>
+          <div class="hud-row">
+            <div class="hud-meta">
+              <span id="hudSlideNum">01 / 10</span>
+              <span style="opacity:0.4;">·</span>
+              <span id="hudUser">PILOT</span>
+            </div>
+            <div class="hud-actions">
+              <button class="hud-pill" id="btnAudioToggle" title="Toggle Audio">
+                <span class="eq" id="eqBars"><i></i><i></i><i></i><i></i></span>
+                <span id="lblAudioState">SES</span>
+              </button>
+              <button class="hud-pill" id="btnPlayPause" title="Play / Pause Reel">
+                <span id="lblPlayPause">▶</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Body -->
+        <div class="story-body" id="storyBody"></div>
+      </div>
+
+      <button class="side-nav-btn" id="btnNext" aria-label="Next">→</button>
+    </main>
+
+    <!-- Desktop / Full Bento Overview -->
+    <main class="bento-wrap hidden" id="bentoStage"></main>
+  </div>
+
+  <audio id="customAudio" loop crossorigin="anonymous"></audio>
+
+  <script>
+    let RECAP_DATA = {"meta": {"version": "1.0.0", "year": 2026, "generated_at": "2026-12-28T23:42:00+03:00", "timezone": "UTC+03:00", "username": "OrbitalDev", "is_demo": true, "transcript_coverage": {"parsed": 148, "total": 186}}, "overview": {"total_conversations": 186, "root_conversations": 158, "subagent_runs": 28, "total_steps": 54820, "avg_steps_per_conv": 347.0, "unique_projects": 19, "active_days": 142, "md_artifacts": 312, "img_artifacts": 428, "total_prompts": 1190, "avg_prompt_chars": 164}, "tokens": {"input_tokens": 118400000, "cache_read_tokens": 962100000, "output_tokens": 6840000, "total_tokens": 1087340000, "cache_hit_rate": 89.0, "novels_equivalent": 59.5, "thinking_words": 482000}, "projects": {"total_count": 19, "top": [{"name": "orbital-studio", "steps": 14820, "conversations": 36, "share_pct": 29.4}, {"name": "pulse-commerce", "steps": 9410, "conversations": 24, "share_pct": 18.7}, {"name": "nebula-cli", "steps": 7120, "conversations": 19, "share_pct": 14.1}, {"name": "synth-engine", "steps": 5840, "conversations": 14, "share_pct": 11.6}, {"name": "atlas-docs", "steps": 4210, "conversations": 12, "share_pct": 8.4}, {"name": "drift-shaders", "steps": 3180, "conversations": 9, "share_pct": 6.3}, {"name": "vector-vault", "steps": 2490, "conversations": 8, "share_pct": 4.9}, {"name": "prompt-bench", "steps": 1920, "conversations": 6, "share_pct": 3.8}]}, "temporal": {"monthly_convs": [14, 11, 18, 21, 12, 9, 8, 13, 17, 19, 29, 15], "monthly_steps": [4100, 3200, 5600, 6800, 3400, 2100, 1900, 3900, 5100, 5900, 8420, 4400], "hourly_steps": [3420, 2810, 1920, 940, 380, 190, 210, 450, 980, 1640, 2290, 2610, 2180, 2490, 3120, 3580, 3210, 2740, 2390, 2860, 3410, 4120, 4690, 4210], "weekday_steps": [7420, 8610, 8140, 9280, 7890, 6920, 6560], "daily_heatmap": {"2026-01-02": 153, "2026-01-03": 179, "2026-01-05": 231, "2026-01-06": 257, "2026-01-08": 309, "2026-01-10": 361, "2026-01-11": 387, "2026-01-13": 439, "2026-01-14": 465, "2026-01-16": 517, "2026-01-19": 595, "2026-01-21": 647, "2026-01-22": 673, "2026-01-24": 725, "2026-01-27": 803, "2026-01-29": 855, "2026-01-30": 881, "2026-02-01": 716, "2026-02-03": 768, "2026-02-04": 794, "2026-02-06": 846, "2026-02-07": 872, "2026-02-09": 924, "2026-02-11": 976, "2026-02-12": 1002, "2026-02-14": 1054, "2026-02-15": 1080, "2026-02-17": 1132, "2026-02-20": 1210, "2026-02-22": 1262, "2026-02-23": 1288, "2026-02-25": 1340, "2026-02-26": 1366, "2026-02-28": 1418, "2026-03-02": 1847, "2026-03-03": 1885, "2026-03-05": 1960, "2026-03-07": 2035, "2026-03-08": 2073, "2026-03-10": 2148, "2026-03-11": 2186, "2026-03-13": 232, "2026-03-16": 345, "2026-03-18": 420, "2026-03-19": 458, "2026-03-21": 533, "2026-03-22": 571, "2026-03-24": 646, "2026-03-26": 722, "2026-03-27": 759, "2026-03-29": 835, "2026-03-30": 872, "2026-04-01": 633, "2026-04-03": 709, "2026-04-04": 746, "2026-04-06": 822, "2026-04-09": 935, "2026-04-11": 1010, "2026-04-12": 1048, "2026-04-14": 1123, "2026-04-17": 1236, "2026-04-19": 1312, "2026-04-20": 1349, "2026-04-22": 1425, "2026-04-23": 1463, "2026-04-25": 1538, "2026-04-27": 1613, "2026-04-28": 1651, "2026-04-30": 1726, "2026-05-03": 1059, "2026-05-05": 1111, "2026-05-06": 1137, "2026-05-08": 1189, "2026-05-11": 1267, "2026-05-13": 1319, "2026-05-14": 1345, "2026-05-16": 1397, "2026-05-17": 1423, "2026-05-19": 1475, "2026-05-21": 127, "2026-05-22": 153, "2026-05-24": 205, "2026-05-25": 231, "2026-05-27": 283, "2026-05-30": 361, "2026-06-01": 196, "2026-06-04": 274, "2026-06-06": 326, "2026-06-07": 352, "2026-06-09": 404, "2026-06-10": 430, "2026-06-12": 482, "2026-06-14": 534, "2026-06-15": 560, "2026-06-17": 612, "2026-06-18": 638, "2026-06-20": 690, "2026-06-23": 768, "2026-06-25": 820, "2026-06-26": 846, "2026-06-28": 898, "2026-07-01": 766, "2026-07-03": 818, "2026-07-04": 844, "2026-07-06": 896, "2026-07-08": 948, "2026-07-09": 974, "2026-07-11": 1026, "2026-07-12": 1052, "2026-07-14": 1104, "2026-07-16": 1156, "2026-07-17": 1182, "2026-07-19": 1234, "2026-07-20": 1260, "2026-07-22": 1312, "2026-07-25": 1390, "2026-07-27": 1442, "2026-07-28": 1468, "2026-07-30": 120, "2026-07-31": 146, "2026-08-01": 1355, "2026-08-02": 1381, "2026-08-04": 1433, "2026-08-05": 1459, "2026-08-07": 1511, "2026-08-09": 163, "2026-08-10": 189, "2026-08-12": 241, "2026-08-13": 267, "2026-08-15": 319, "2026-08-18": 397, "2026-08-20": 449, "2026-08-21": 475, "2026-08-23": 527, "2026-08-24": 553, "2026-08-26": 605, "2026-08-28": 657, "2026-08-29": 683, "2026-08-31": 735, "2026-09-02": 570, "2026-09-03": 596, "2026-09-05": 648, "2026-09-06": 674, "2026-09-08": 726, "2026-09-11": 804, "2026-09-13": 856, "2026-09-14": 882, "2026-09-16": 934, "2026-09-19": 1012, "2026-09-21": 1064, "2026-09-22": 1090, "2026-09-24": 1142, "2026-09-25": 1168, "2026-09-27": 1220, "2026-09-29": 1272, "2026-09-30": 1298, "2026-10-02": 1140, "2026-10-05": 1218, "2026-10-07": 1270, "2026-10-08": 1296, "2026-10-10": 1348, "2026-10-13": 1426, "2026-10-15": 1478, "2026-10-16": 1504, "2026-10-18": 156, "2026-10-19": 182, "2026-10-21": 234, "2026-10-23": 286, "2026-10-24": 312, "2026-10-26": 364, "2026-10-27": 390, "2026-10-29": 442, "2026-11-01": 439, "2026-11-03": 514, "2026-11-06": 627, "2026-11-08": 703, "2026-11-09": 740, "2026-11-11": 816, "2026-11-12": 854, "2026-11-14": 929, "2026-11-16": 1004, "2026-11-17": 1042, "2026-11-19": 1117, "2026-11-20": 1155, "2026-11-22": 1231, "2026-11-25": 1344, "2026-11-27": 1419, "2026-11-28": 1457, "2026-11-30": 1532, "2026-12-02": 899, "2026-12-03": 925, "2026-12-05": 977, "2026-12-06": 1003, "2026-12-08": 1055, "2026-12-10": 1107, "2026-12-11": 1133, "2026-12-13": 1185, "2026-12-14": 1211, "2026-12-16": 1263, "2026-12-18": 1315, "2026-12-19": 1341, "2026-12-21": 1393, "2026-12-22": 1419, "2026-12-24": 1471}, "busiest_day": {"date": "2026-11-14", "steps": 2140}, "busiest_month": {"month": 11, "steps": 8420, "conversations": 29}, "peak_hour": 22, "busiest_weekday": 3, "longest_streak": {"days": 19, "start": "2026-10-28", "end": "2026-11-15"}}, "arsenal": {"top_tools": [{"name": "run_command", "count": 3420}, {"name": "read_file", "count": 2690}, {"name": "edit_file", "count": 1840}, {"name": "write_file", "count": 920}, {"name": "call_mcp_tool", "count": 380}, {"name": "manage_task", "count": 290}, {"name": "search_web", "count": 175}, {"name": "browser", "count": 64}], "total_tool_calls": 9779, "commands_run": 3420, "files_read": 2690, "files_edited": 1840, "files_written": 920, "mcp_calls": 380, "web_searches": 175, "mcp_servers": ["cloudflare", "supabase_mcp", "netlify", "notion-mcp-server", "github"], "subagent_breakdown": [{"name": "image-generator", "count": 19}, {"name": "browser", "count": 9}]}, "models": {"total_turns": 2980, "top": [{"name": "Gemini 4 Hydrogen", "count": 1520}, {"name": "Gemini 4 Neon", "count": 780}, {"name": "Gemini Flash Worker", "count": 340}, {"name": "Gemini Pro Orchestrator", "count": 210}, {"name": "Claude Sonnet 5.5", "count": 130}]}, "voice": {"tr_prompts": 738, "en_prompts": 452, "tr_pct": 62.0, "en_pct": 38.0, "polite_pct": 24.5, "energy_pct": 31.2, "exclamations": 412, "questions": 286, "top_words": [{"word": "reyiz", "count": 84}, {"word": "deploy", "count": 71}, {"word": "tasarım", "count": 63}, {"word": "api", "count": 58}, {"word": "hızlı", "count": 51}, {"word": "minimal", "count": 46}, {"word": "bug", "count": 44}, {"word": "efsane", "count": 39}, {"word": "test", "count": 37}, {"word": "component", "count": 34}]}, "highlights": {"boss_fight": {"title": "Zero-Downtime Edge Migration & Real-Time Canvas Engine", "workspace": "orbital-studio", "steps": 1940, "date": "2026-11-14"}, "longest_marathon": {"title": "Realtime Shader Pipeline Refactor", "workspace": "drift-shaders", "minutes": 342, "steps": 1410, "date": "2026-04-19"}, "first_mission": {"title": "Bootstrapping Orbital Architecture", "workspace": "orbital-studio", "date": "2026-01-04"}, "latest_mission": {"title": "2026 AntiGravity Recap Launch", "workspace": "antigravity-recap", "date": "2026-12-28"}, "memorable": [{"title": "Zero-Downtime Edge Migration & Real-Time Canvas Engine", "workspace": "orbital-studio", "steps": 1940, "date": "2026-11-14"}, {"title": "Autonomous Checkout Flow & Stripe Webhooks", "workspace": "pulse-commerce", "steps": 1520, "date": "2026-03-22"}, {"title": "Realtime Shader Pipeline Refactor", "workspace": "drift-shaders", "steps": 1410, "date": "2026-04-19"}, {"title": "Cross-Platform CLI Telemetry Engine", "workspace": "nebula-cli", "steps": 1180, "date": "2026-10-08"}]}, "archetype": {"code": "midnight_polymath", "traits": {"velocity": 93, "depth": 65, "nocturnal": 72, "polymath": 76, "orchestration": 100}, "night_share_pct": 32.3, "morning_share_pct": 14.7}};
+    let currentLang = "en";
+    const EMBEDDED_MUSIC_URI = "";
+
+    let viewMode = "cinema"; // "cinema" | "bento"
+    let currentSlide = 0;
+    let privacyMode = false;
+    let posterTheme = "dark";
+    let posterFormat = "story"; // "story" (1080x1920) | "wide" (1200x675)
+
+    // Interactive Quiz State
+    let projQuizPicked = null;
+    let wordQuizPicked = null;
+
+    // Auto-Play Video Timer State
+    const SLIDE_DURATION_MS = 7200;
+    let isPlaying = false;
+    let slideElapsed = 0;
+    let lastTick = performance.now();
+
+    // Chapter Thermal Palettes (Spotify 2026 Thermal Heat-Map Inspired)
+    const CHAPTER_PALETTES = [
+      { t1: "#ff6b4a", t2: "#5eead4", t3: "#818cf8" }, // 01 Cover
+      { t1: "#38e8ff", t2: "#f472b6", t3: "#a78bfa" }, // 02 Scale
+      { t1: "#fb923c", t2: "#f43f5e", t3: "#c084fc" }, // 03 Tokens
+      { t1: "#a78bfa", t2: "#38bdf8", t3: "#2dd4bf" }, // 04 Project Quiz
+      { t1: "#fbbf24", t2: "#ff6b4a", t3: "#6366f1" }, // 05 Clock + 365 Heatmap
+      { t1: "#34d399", t2: "#22d3ee", t3: "#a78bfa" }, // 06 Arsenal & Minds
+      { t1: "#f43f5e", t2: "#fb923c", t3: "#e879f9" }, // 07 Word Quiz
+      { t1: "#f97316", t2: "#5eead4", t3: "#818cf8" }, // 08 Hall of Fame
+      { t1: "#5eead4", t2: "#ff6b4a", t3: "#c084fc" }, // 09 3D Holo Archetype
+      { t1: "#ff6b4a", t2: "#5eead4", t3: "#818cf8" }, // 10 Poster Studio
+    ];
+
+    const I18N = {
+      tr: {
+        reel: "REEL", bento: "BENTO", privacy: "GİZLİ", music: "MÜZİK",
+        soundOn: "SES AÇIK", soundOff: "SESSİZ", trackLoaded: "PARÇA",
+        monthsShort: ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"],
+        monthsFull: ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
+        steps: "adım", convs: "sohbet", days: "gün", min: "dk", hr: "sa",
+        // 01
+        s1Kicker: "ANTIGRAVITY // 2026 RECAP",
+        s1Title: "Yerçekimsiz",
+        s1Serif: "bir yıl.",
+        s1Sub: (u) => `${u}, 2026 boyunca kodladığın her proje, gece maratonu ve ajan adımı bu kısa filmde.`,
+        s1Start: "▶ Hikayeyi Başlat",
+        s1MusicHint: "İstersen üstten kendi MP3 parçanı yükle — çizgiler müziğe göre dans eder.",
+        activeDays: "AKTİF GÜN", projects: "PROJE",
+        // 02
+        s2Kicker: "02 // HACİM",
+        s2Title: "Bu yıl tam",
+        s2Serif: "ajan adımı.",
+        s2Convs: "TOPLAM SOHBET",
+        s2ConvsSub: (r, s) => `${r} ana + ${s} subagent`,
+        s2Avg: "GÖREV BAŞINA",
+        s2Artifacts: "ÜRETİLEN ÇIKTI",
+        s2ArtifactsSub: (m, i) => `${m} doc · ${i} görsel`,
+        // 03
+        s3Kicker: "03 // TOKEN EVRENİ",
+        s3Title: "Milyarlık",
+        s3Serif: "bağlam gücü.",
+        s3Cache: "CACHE VERİMİ",
+        s3Input: "GİRDİ", s3Output: "ÇIKTI", s3CacheLbl: "ÖNBELLEK",
+        s3Novel: (n) => `Ürettiğin çıktı yaklaşık ${n} tam uzunlukta romana eşdeğer.`,
+        // 04 Project Quiz
+        s4Kicker: "04 // TAHMİN ZAMANI",
+        s4QuizQ: "2026'da en çok hangi projende sabahladın?",
+        s4QuizHint: "Dokun ve cevabı aç",
+        s4Right: "BİLİYORDUN! TAM İSABET.",
+        s4Wrong: (real) => `YAKLAŞTIN — ZİRVE ${real}!`,
+        s4TopTitle: "Ana Yörüngen:",
+        s4Share: (p, n) => `Toplam proje hacminin %${p}'i · ${n} proje içinde #1`,
+        // 05 Clock & Heatmap
+        s5Kicker: "05 // KRONOBİYOLOJİ",
+        s5Title: "Biyolojik kodlama",
+        s5Serif: "saatin.",
+        s5Peak: "ZİRVE SAAT",
+        s5Streak: "EN UZUN SERİ",
+        s5Busiest: "EN YOĞUN AY",
+        s5Heatmap: "2026 GÜNLÜK TERMAL HARİTA (52 HAFTA)",
+        // 06 Arsenal & Minds
+        s6Kicker: "06 // CEPHANELİK & ZİHİN",
+        s6Title: "Terminalden",
+        s6Serif: "yörüngeye.",
+        s6Cmd: "TERMİNAL KOMUTU",
+        s6Edit: "KOD DÜZENLEME",
+        s6Mcp: "MCP ÇAĞRISI",
+        s6ModelTop: "EN ÇOK ÇALIŞTIĞIN MOTOR",
+        s6Thinking: (w) => `Ajanın arka planda senin için ~${w} kelime içsel muhakeme yaptı.`,
+        // 07 Word Quiz
+        s7Kicker: "07 // PROMPT DNA'SI",
+        s7QuizQ: (cnt) => `Bu kelimeyi 2026'da tam ${cnt} kez yazdın. Hangisi?`,
+        s7Right: "EFSANE İMZA! DOĞRU TAHMİN.",
+        s7Wrong: (w) => `ASLINDA "${w.toUpperCase()}" İDİ!`,
+        s7Said: (cnt) => `tam ${cnt} kez yazdın`,
+        s7Lang: "DİL DENGEN",
+        s7OtherWords: "DİĞER İMZA KELİMELERİN",
+        // 08 Hall of Fame
+        s8Kicker: "08 // ONUR LİSTESİ",
+        s8Title: "Unutulmaz",
+        s8Serif: "görevler.",
+        s8Boss: "YILIN BOSS FIGHT'I",
+        s8Marathon: "EN UZUN AKTİF MARATON",
+        s8First: "İLK GÖREV",
+        s8Latest: "SON GÖREV",
+        // 09 3D Holo Card
+        s9Kicker: "09 // KOLEKSİYON KARTIN",
+        s9Hint: "Kartı eğmek için fareyi veya parmağını üzerinde gezdir",
+        traits: { velocity: "HIZ", depth: "DERİNLİK", nocturnal: "GECE", polymath: "ÇOK YÖNLÜ", orchestration: "ORKESTRA" },
+        archetypes: {
+          midnight_polymath: { name: "Gece Yarısı Polimatı", tag: "Herkes uyurken birden fazla evrende inşa eder." },
+          terminal_commander: { name: "Terminal Komutanı", tag: "Lafı uzatmaz, komutu basar, sonucu canlıda görür." },
+          orbital_orchestrator: { name: "Yörünge Orkestra Şefi", tag: "Tek ajan yetmez; MCP ve subagent filosu yönetir." },
+          deep_space_architect: { name: "Derin Uzay Mimarı", tag: "Yüzlerce adımlık dev sistemlerin baş kurucusu." },
+          dawn_sprinter: { name: "Şafak Koşucusu", tag: "Güneş doğmadan ilk commit'i yörüngeye oturtur." },
+          zero_g_builder: { name: "Sıfır Yerçekimi Kurucusu", tag: "Fikirden çalışan ürüne sürtünmesiz geçiş." },
+        },
+        // 10 Poster Studio
+        s10Kicker: "10 // PAYLAŞIM STÜDYOSU",
+        s10Title: "2026 Kartını",
+        s10Serif: "indir & paylaş.",
+        s10Dark: "Termal Koyu",
+        s10Light: "Sıcak Kağıt",
+        s10Story: "9:16 Story",
+        s10Wide: "16:9 Yatay",
+        s10Download: "↓ PNG Kartı İndir",
+        s10Copy: "⧉ Özeti Kopyala",
+        s10Copied: "✓ Kopyalandı!",
+        s10Replay: "↻ Başa Sar",
+        projRedacted: (i) => `ORBITAL-PRJ-0${i + 1}`,
+        missionRedacted: (i) => `GİZLİ GÖREV #0${i + 1}`,
+      },
+      en: {
+        reel: "REEL", bento: "BENTO", privacy: "PRIVACY", music: "MUSIC",
+        soundOn: "AUDIO ON", soundOff: "MUTED", trackLoaded: "TRACK",
+        monthsShort: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        monthsFull: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+        steps: "steps", convs: "sessions", days: "days", min: "min", hr: "h",
+        // 01
+        s1Kicker: "ANTIGRAVITY // 2026 RECAP",
+        s1Title: "A year without",
+        s1Serif: "gravity.",
+        s1Sub: (u) => `${u}, every project, late-night sprint, and agent step you shipped across 2026 — in one reel.`,
+        s1Start: "▶ Play Your Recap",
+        s1MusicHint: "Drop any MP3 track above — the topographic contours react live to the beat.",
+        activeDays: "ACTIVE DAYS", projects: "PROJECTS",
+        // 02
+        s2Kicker: "02 // VELOCITY",
+        s2Title: "This year you ran",
+        s2Serif: "agent steps.",
+        s2Convs: "CONVERSATIONS",
+        s2ConvsSub: (r, s) => `${r} main + ${s} subagents`,
+        s2Avg: "PER MISSION",
+        s2Artifacts: "ARTIFACTS SHIPPED",
+        s2ArtifactsSub: (m, i) => `${m} docs · ${i} visuals`,
+        // 03
+        s3Kicker: "03 // TOKEN UNIVERSE",
+        s3Title: "Billion-scale",
+        s3Serif: "context flow.",
+        s3Cache: "CACHE EFFICIENCY",
+        s3Input: "INPUT", s3Output: "OUTPUT", s3CacheLbl: "CACHE HIT",
+        s3Novel: (n) => `Your generated output equals roughly ${n} full-length novels.`,
+        // 04 Project Quiz
+        s4Kicker: "04 // QUICK GUESS",
+        s4QuizQ: "Which project consumed most of your 2026 orbit?",
+        s4QuizHint: "Tap a card to reveal",
+        s4Right: "SPOT ON! YOU KNEW IT.",
+        s4Wrong: (real) => `CLOSE — #1 WAS ${real}!`,
+        s4TopTitle: "Primary Orbit:",
+        s4Share: (p, n) => `${p}% of all project steps · #1 out of ${n} projects`,
+        // 05 Clock & Heatmap
+        s5Kicker: "05 // CHRONOBIOLOGY",
+        s5Title: "Your circadian",
+        s5Serif: "rhythm.",
+        s5Peak: "PEAK HOUR",
+        s5Streak: "LONGEST STREAK",
+        s5Busiest: "BUSIEST MONTH",
+        s5Heatmap: "2026 DAILY THERMAL MAP (52 WEEKS)",
+        // 06 Arsenal & Minds
+        s6Kicker: "06 // ARSENAL & MINDS",
+        s6Title: "From shell",
+        s6Serif: "to orbit.",
+        s6Cmd: "SHELL COMMANDS",
+        s6Edit: "CODE EDITS",
+        s6Mcp: "MCP CALLS",
+        s6ModelTop: "TOP AI ENGINE",
+        s6Thinking: (w) => `Your agent reasoned through ~${w} internal thinking words for you.`,
+        // 07 Word Quiz
+        s7Kicker: "07 // PROMPT DNA",
+        s7QuizQ: (cnt) => `You typed this exact word ${cnt} times in 2026. Guess it:`,
+        s7Right: "ICONIC CATCHPHRASE! NAILED IT.",
+        s7Wrong: (w) => `IT WAS "${w.toUpperCase()}"!`,
+        s7Said: (cnt) => `typed ${cnt} times`,
+        s7Lang: "LANGUAGE SPLIT",
+        s7OtherWords: "SIGNATURE VOCABULARY",
+        // 08 Hall of Fame
+        s8Kicker: "08 // HALL OF FAME",
+        s8Title: "Unforgettable",
+        s8Serif: "missions.",
+        s8Boss: "THE BOSS FIGHT",
+        s8Marathon: "LONGEST ACTIVE MARATHON",
+        s8First: "FIRST MISSION",
+        s8Latest: "LATEST MISSION",
+        // 09 3D Holo Card
+        s9Kicker: "09 // COLLECTIBLE CARD",
+        s9Hint: "Move cursor or drag across the card to tilt the foil",
+        traits: { velocity: "SPEED", depth: "DEPTH", nocturnal: "NIGHT", polymath: "RANGE", orchestration: "FLEET" },
+        archetypes: {
+          midnight_polymath: { name: "Midnight Polymath", tag: "Shipping across multiple universes while the world sleeps." },
+          terminal_commander: { name: "Terminal Commander", tag: "Less theory, more execution — ship straight from the shell." },
+          orbital_orchestrator: { name: "Orbital Orchestrator", tag: "Never flies solo — commands MCP servers and subagents." },
+          deep_space_architect: { name: "Deep Space Architect", tag: "Built for hundred-step complexity, not quick snippets." },
+          dawn_sprinter: { name: "Dawn Sprinter", tag: "First commit before sunrise, orbit locked before noon." },
+          zero_g_builder: { name: "Zero-G Builder", tag: "Frictionless motion from spark to shipped software." },
+        },
+        // 10 Poster Studio
+        s10Kicker: "10 // SHARE STUDIO",
+        s10Title: "Export your",
+        s10Serif: "2026 card.",
+        s10Dark: "Thermal Dark",
+        s10Light: "Warm Paper",
+        s10Story: "9:16 Story",
+        s10Wide: "16:9 Wide",
+        s10Download: "↓ Download PNG Card",
+        s10Copy: "⧉ Copy Text Summary",
+        s10Copied: "✓ Copied!",
+        s10Replay: "↻ Replay Reel",
+        projRedacted: (i) => `ORBITAL-PRJ-0${i + 1}`,
+        missionRedacted: (i) => `CLASSIFIED MISSION #0${i + 1}`,
+      }
+    };
+
+    const t = () => I18N[currentLang];
+    const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const fmtNum = (n) => Number(n || 0).toLocaleString(currentLang === "tr" ? "tr-TR" : "en-US");
+    function fmtCompact(n) {
+      const v = Number(n || 0);
+      if (v >= 1e9) return (v / 1e9).toFixed(2) + (currentLang === "tr" ? " Mlr" : "B");
+      if (v >= 1e6) return (v / 1e6).toFixed(1) + "M";
+      if (v >= 1e3) return (v / 1e3).toFixed(1) + "K";
+      return String(v);
+    }
+    function fmtDur(m) {
+      const h = Math.floor((m || 0) / 60), r = Math.round((m || 0) % 60);
+      return h > 0 ? `${h}${t().hr} ${r}${t().min}` : `${r} ${t().min}`;
+    }
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      const p = iso.split("-");
+      if (p.length !== 3) return iso;
+      const mi = Math.max(0, Math.min(11, parseInt(p[1], 10) - 1));
+      const d = parseInt(p[2], 10);
+      return currentLang === "tr" ? `${d} ${t().monthsShort[mi]}` : `${t().monthsShort[mi]} ${d}`;
+    }
+    function getProjName(name, idx = 0) {
+      if (!privacyMode) return name;
+      const list = RECAP_DATA.projects?.top || [];
+      const f = list.findIndex((p) => p.name === name);
+      return t().projRedacted(f >= 0 ? f : idx);
+    }
+    function getMissionName(title, idx = 0) {
+      return privacyMode ? t().missionRedacted(idx) : title;
+    }
+    function getUser() {
+      return privacyMode ? "ORBITAL-PILOT" : (RECAP_DATA.meta?.username || "Explorer");
+    }
+
+    /* ============================================================
+       AUDIO ENGINE (Custom MP3/WAV + Lush Ambient Synth + Analyser)
+       ============================================================ */
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    let mediaSource = null;
+    let audioEnabled = false;
+    let hasCustomTrack = false;
+    let synthNodes = null;
+    let synthTimer = null;
+    let audioEnergy = 0;
+
+    const audioEl = document.getElementById("customAudio");
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        analyser.smoothingTimeConstant = 0.82;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        analyser.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function startAmbientSynth() {
+      ensureAudioCtx();
+      stopAmbientSynth();
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 1.2);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 620;
+      filter.Q.value = 1.6;
+      filter.connect(master);
+      master.connect(analyser);
+
+      // Warm lush cosmic D-minor 9th / F-maj7 / Bb-maj7 / A7sus4 ambient progression
+      const chords = [
+        [146.83, 220.00, 261.63, 329.63],
+        [174.61, 220.00, 261.63, 349.23],
+        [116.54, 174.61, 220.00, 293.66],
+        [110.00, 164.81, 220.00, 293.66],
+      ];
+      let step = 0;
+
+      const triggerBeat = () => {
+        if (!audioEnabled || hasCustomTrack || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        // Soft warm sub-pulse every beat
+        const kick = audioCtx.createOscillator();
+        const kGain = audioCtx.createGain();
+        kick.type = "sine";
+        kick.frequency.setValueAtTime(98, now);
+        kick.frequency.exponentialRampToValueAtTime(38, now + 0.18);
+        kGain.gain.setValueAtTime(0.45, now);
+        kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        kick.connect(kGain);
+        kGain.connect(master);
+        kick.start(now);
+        kick.stop(now + 0.36);
+
+        // New pad chord every 4 beats
+        if (step % 4 === 0) {
+          const chord = chords[Math.floor(step / 4) % chords.length];
+          chord.forEach((freq) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.11, now + 0.55);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+            osc.connect(g);
+            g.connect(filter);
+            osc.start(now);
+            osc.stop(now + 2.35);
+          });
+        }
+        step++;
+      };
+
+      triggerBeat();
+      synthTimer = setInterval(triggerBeat, 555); // ~108 BPM
+      synthNodes = { master, filter };
+    }
+
+    function stopAmbientSynth() {
+      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+      if (synthNodes) {
+        try { synthNodes.master.disconnect(); } catch (_) {}
+        synthNodes = null;
+      }
+    }
+
+    function toggleAudio(forceOn = null) {
+      const target = forceOn !== null ? forceOn : !audioEnabled;
+      audioEnabled = target;
+      if (audioEnabled) {
+        ensureAudioCtx();
+        if (hasCustomTrack) {
+          stopAmbientSynth();
+          if (!mediaSource) {
+            mediaSource = audioCtx.createMediaElementSource(audioEl);
+            mediaSource.connect(analyser);
+          }
+          audioEl.play().catch(() => {});
+        } else {
+          startAmbientSynth();
+        }
+      } else {
+        stopAmbientSynth();
+        audioEl.pause();
+      }
+      updateHudButtons();
+    }
+
+    function loadTrackFromSrc(src) {
+      hasCustomTrack = true;
+      audioEl.src = src;
+      toggleAudio(true);
+    }
+
+    if (EMBEDDED_MUSIC_URI) {
+      hasCustomTrack = true;
+      audioEl.src = EMBEDDED_MUSIC_URI;
+    }
+
+    /* ============================================================
+       REAL-TIME AUDIO-REACTIVE TOPOGRAPHIC CONTOUR CANVAS (60fps)
+       ============================================================ */
+    const topoCanvas = document.getElementById("topoCanvas");
+    const topoCtx = topoCanvas.getContext("2d");
+    let pointerX = 0.5, pointerY = 0.45, targetPX = 0.5, targetPY = 0.45;
+    let topoPhase = 0;
+
+    function resizeTopo() {
+      const frame = document.getElementById("phoneFrame");
+      if (!frame) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      topoCanvas.width = Math.max(1, Math.floor(frame.clientWidth * dpr));
+      topoCanvas.height = Math.max(1, Math.floor(frame.clientHeight * dpr));
+      topoCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawTopoFrame(now) {
+      // Update audio energy & mini EQ bars
+      let eqVals = [0.2, 0.35, 0.25, 0.3];
+      if (audioEnabled && analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+        const bass = (freqData[0] + freqData[1] + freqData[2] + freqData[3]) / (4 * 255);
+        audioEnergy += (bass - audioEnergy) * 0.24;
+        eqVals = [
+          Math.max(0.18, freqData[1] / 255),
+          Math.max(0.18, freqData[3] / 255),
+          Math.max(0.18, freqData[6] / 255),
+          Math.max(0.18, freqData[10] / 255),
+        ];
+      } else {
+        audioEnergy += (0.08 - audioEnergy) * 0.08;
+      }
+
+      const eqIcons = document.querySelectorAll("#eqBars i");
+      eqIcons.forEach((el, idx) => {
+        el.style.height = audioEnabled ? `${Math.round(3 + eqVals[idx] * 9)}px` : "3px";
+      });
+
+      // Auto-advance reel timer
+      const dt = Math.min(80, now - lastTick);
+      lastTick = now;
+      if (viewMode === "cinema" && isPlaying) {
+        const waitingQuiz = (currentSlide === 3 && projQuizPicked === null) || (currentSlide === 6 && wordQuizPicked === null);
+        if (!waitingQuiz && currentSlide < 9) {
+          slideElapsed += dt;
+          const pct = Math.min(100, (slideElapsed / SLIDE_DURATION_MS) * 100);
+          const activeFill = document.querySelector(`.p-seg[data-idx="${currentSlide}"] .p-fill`);
+          if (activeFill) activeFill.style.width = pct.toFixed(1) + "%";
+          if (slideElapsed >= SLIDE_DURATION_MS) {
+            goSlide(currentSlide + 1, true);
+          }
+        }
+      }
+
+      // Draw Organic Topographic Contours on Phone Frame Canvas
+      if (viewMode === "cinema") {
+        const frame = document.getElementById("phoneFrame");
+        const W = frame.clientWidth;
+        const H = frame.clientHeight;
+        if (W > 0 && H > 0) {
+          pointerX += (targetPX - pointerX) * 0.07;
+          pointerY += (targetPY - pointerY) * 0.07;
+          topoPhase += 0.008 + audioEnergy * 0.025;
+
+          topoCtx.clearRect(0, 0, W, H);
+          const pal = CHAPTER_PALETTES[currentSlide % CHAPTER_PALETTES.length];
+          const rings = 11;
+          const cx = W * (0.35 + pointerX * 0.3);
+          const cy = H * (0.28 + pointerY * 0.34);
+
+          for (let r = 0; r < rings; r++) {
+            const baseR = 46 + r * 38 + audioEnergy * (22 + r * 3);
+            topoCtx.beginPath();
+            const pts = 72;
+            for (let i = 0; i <= pts; i++) {
+              const a = (i / pts) * Math.PI * 2;
+              const n1 = Math.sin(a * 3 + topoPhase + r * 0.42) * (16 + audioEnergy * 24);
+              const n2 = Math.cos(a * 5 - topoPhase * 0.8 + r * 0.25) * (9 + audioEnergy * 12);
+              const n3 = Math.sin(a * 2 + topoPhase * 0.5 + currentSlide) * 14;
+              const rad = baseR + n1 + n2 + n3;
+              const x = cx + Math.cos(a) * rad * 1.05;
+              const y = cy + Math.sin(a) * rad * 1.32;
+              if (i === 0) topoCtx.moveTo(x, y);
+              else topoCtx.lineTo(x, y);
+            }
+            topoCtx.closePath();
+            topoCtx.strokeStyle = r % 3 === 0 ? pal.t1 : (r % 3 === 1 ? pal.t2 : pal.t3);
+            topoCtx.globalAlpha = 0.075 + (r / rings) * 0.09 + audioEnergy * 0.09;
+            topoCtx.lineWidth = r % 4 === 0 ? 1.5 : 0.9;
+            topoCtx.stroke();
+          }
+          topoCtx.globalAlpha = 1;
+        }
+      }
+      requestAnimationFrame(drawTopoFrame);
+    }
+
+    /* ============================================================
+       ROLLING COUNTER ANIMATION
+       ============================================================ */
+    function animateCounters(rootEl) {
+      rootEl.querySelectorAll("[data-count]").forEach((el) => {
+        const target = Number(el.dataset.count || 0);
+        const mode = el.dataset.fmt || "int";
+        const dur = 950;
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = target * eased;
+          if (mode === "compact") el.textContent = fmtCompact(cur);
+          else el.textContent = fmtNum(Math.round(cur));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    /* ============================================================
+       SVG & HEATMAP HELPERS
+       ============================================================ */
+    function buildMiniClockSVG(hourly, peakHour) {
+      const maxV = Math.max(...hourly, 1);
+      const cx = 110, cy = 110, rIn = 34, rMax = 48;
+      let lines = "";
+      for (let h = 0; h < 24; h++) {
+        const a = (h / 24) * Math.PI * 2 - Math.PI / 2;
+        const v = hourly[h] || 0;
+        const len = 7 + (v / maxV) * rMax;
+        const x1 = cx + Math.cos(a) * rIn, y1 = cy + Math.sin(a) * rIn;
+        const x2 = cx + Math.cos(a) * (rIn + len), y2 = cy + Math.sin(a) * (rIn + len);
+        const peak = h === peakHour;
+        lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${peak ? 'var(--t1)' : (v/maxV > 0.5 ? 'var(--t2)' : 'rgba(255,255,255,0.22)')}" stroke-width="${peak ? 4.5 : 2.8}" stroke-linecap="round"/>`;
+      }
+      return `
+        <svg viewBox="0 0 220 220" style="width:176px;height:176px;display:block;margin:0 auto;">
+          <circle cx="${cx}" cy="${cy}" r="${rIn + rMax}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2 5"/>
+          ${lines}
+          <text x="${cx}" y="${cy + 2}" text-anchor="middle" fill="#faf8f5" font-family="Bricolage Grotesque, sans-serif" font-size="22" font-weight="800">${String(peakHour).padStart(2,"0")}:00</text>
+          <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="rgba(250,248,245,0.55)" font-family="JetBrains Mono, monospace" font-size="8">${esc(t().s5Peak)}</text>
+        </svg>
+      `;
+    }
+
+    function buildYearHeatmapHTML() {
+      const hm = RECAP_DATA.temporal.daily_heatmap || {};
+      const year = RECAP_DATA.meta.year || 2026;
+      const vals = Object.values(hm).filter((v) => v > 0);
+      const maxV = Math.max(...vals, 1);
+      const start = new Date(Date.UTC(year, 0, 1));
+      let cols = "";
+      for (let w = 0; w < 52; w++) {
+        let cells = "";
+        for (let d = 0; d < 7; d++) {
+          const cur = new Date(start.getTime() + (w * 7 + d) * 86400000);
+          const iso = cur.toISOString().slice(0, 10);
+          const v = hm[iso] || 0;
+          let cls = "";
+          if (v > 0) {
+            const ratio = v / maxV;
+            cls = ratio > 0.68 ? "hm-4" : ratio > 0.35 ? "hm-3" : ratio > 0.12 ? "hm-2" : "hm-1";
+          }
+          cells += `<span class="hm-cell ${cls}" title="${iso}: ${v}"></span>`;
+        }
+        cols += `<div class="hm-col">${cells}</div>`;
+      }
+      return `<div class="heatmap-wrap">${cols}</div>`;
+    }
+
+    /* ============================================================
+       10 VERTICAL CINEMA SLIDES
+       ============================================================ */
+    function slide01() {
+      const d = RECAP_DATA;
+      return `
+        <div class="r1" style="margin-top:6px;">
+          <div class="kicker">${t().s1Kicker}</div>
+          <h1 class="headline" style="font-size:clamp(2.5rem,9vw,3.35rem);">${t().s1Title}<br/><span class="serif-accent" style="font-size:1.12em;">${t().s1Serif}</span></h1>
+          <p class="subcopy">${esc(t().s1Sub(getUser()))}</p>
+        </div>
+
+        <div class="r2" style="text-align:center;margin:10px 0;">
+          <div style="font-family:var(--font-display);font-size:5.2rem;font-weight:800;line-height:0.88;letter-spacing:-0.06em;opacity:0.95;">${d.meta.year}</div>
+          <div class="stat-grid-2" style="margin-top:18px;">
+            <div class="glass-card" style="padding:12px;">
+              <div class="stat-mini-lbl">${t().activeDays}</div>
+              <div class="stat-mini-val" data-count="${d.overview.active_days}">0</div>
+            </div>
+            <div class="glass-card" style="padding:12px;">
+              <div class="stat-mini-lbl">${t().projects}</div>
+              <div class="stat-mini-val" style="color:var(--t2);" data-count="${d.overview.unique_projects}">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="r3">
+          <button class="cta-btn" data-interactive="1" onclick="startReelExperience()">${t().s1Start}</button>
+          <p style="font-family:var(--font-mono);font-size:10px;color:var(--dim);text-align:center;margin-top:10px;line-height:1.45;">${t().s1MusicHint}</p>
+        </div>
+      `;
+    }
+
+    function slide02() {
+      const ov = RECAP_DATA.overview;
+      return `
+        <div class="r1" style="margin-top:8px;">
+          <div class="kicker">${t().s2Kicker}</div>
+          <h2 class="headline">${t().s2Title}</h2>
+        </div>
+
+        <div class="r2" style="margin:12px 0;">
+          <div class="mega-num" data-count="${ov.total_steps}">0</div>
+          <div class="serif-accent" style="font-size:2.35rem;line-height:1;margin-top:4px;">${t().s2Serif}</div>
+        </div>
+
+        <div class="r3 stat-grid-2">
+          <div class="glass-card">
+            <div class="stat-mini-lbl">${t().s2Convs}</div>
+            <div class="stat-mini-val" data-count="${ov.total_conversations}">0</div>
+            <div class="subcopy" style="font-size:11px;margin-top:4px;">${t().s2ConvsSub(ov.root_conversations, ov.subagent_runs)}</div>
+          </div>
+          <div class="glass-card">
+            <div class="stat-mini-lbl">${t().s2Artifacts}</div>
+            <div class="stat-mini-val" style="color:var(--t2);" data-count="${ov.md_artifacts + ov.img_artifacts}">0</div>
+            <div class="subcopy" style="font-size:11px;margin-top:4px;">${t().s2ArtifactsSub(ov.md_artifacts, ov.img_artifacts)}</div>
+          </div>
+        </div>
+
+        <div class="r4 glass-card" style="display:flex;justify-content:space-between;align-items:center;padding:13px 16px;">
+          <span class="stat-mini-lbl" style="margin:0;">${t().s2Avg}</span>
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--t1);">${fmtNum(ov.avg_steps_per_conv)} ${t().steps}</span>
+        </div>
+      `;
+    }
+
+    function slide03() {
+      const tk = RECAP_DATA.tokens;
+      const tot = Math.max(tk.total_tokens, 1);
+      const pCache = Math.max(3, (tk.cache_read_tokens / tot) * 100);
+      const pIn = Math.max(3, (tk.input_tokens / tot) * 100);
+      const pOut = Math.max(2, (tk.output_tokens / tot) * 100);
+      return `
+        <div class="r1" style="margin-top:8px;">
+          <div class="kicker">${t().s3Kicker}</div>
+          <h2 class="headline">${t().s3Title} <span class="serif-accent">${t().s3Serif}</span></h2>
+        </div>
+
+        <div class="r2" style="margin:10px 0;">
+          <div class="mega-num" data-count="${tk.total_tokens}" data-fmt="compact">0</div>
+          <div style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb, var(--t2) 18%, transparent);border:1px solid var(--t2);font-family:var(--font-mono);font-size:11px;color:var(--t2);">
+            ⚡ ${t().s3Cache}: <strong>%${tk.cache_hit_rate}</strong>
+          </div>
+        </div>
+
+        <div class="r3 glass-card">
+          <div style="display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin-bottom:12px;">
+            <div style="width:${pCache.toFixed(1)}%;background:var(--t2);"></div>
+            <div style="width:${pIn.toFixed(1)}%;background:#faf8f5;"></div>
+            <div style="width:${pOut.toFixed(1)}%;background:var(--t1);"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-family:var(--font-mono);font-size:10.5px;">
+            <div><span style="color:var(--t2);">● ${t().s3CacheLbl}</span><br/><strong>${fmtCompact(tk.cache_read_tokens)}</strong></div>
+            <div><span style="color:#faf8f5;">● ${t().s3Input}</span><br/><strong>${fmtCompact(tk.input_tokens)}</strong></div>
+            <div><span style="color:var(--t1);">● ${t().s3Output}</span><br/><strong>${fmtCompact(tk.output_tokens)}</strong></div>
+          </div>
+        </div>
+
+        <div class="r4 glass-card" style="border-color:color-mix(in srgb, var(--t1) 40%, transparent);">
+          <p style="font-family:var(--font-serif);font-style:italic;font-size:1.35rem;line-height:1.25;color:var(--text);">“${t().s3Novel(tk.novels_equivalent)}”</p>
+        </div>
+      `;
+    }
+
+    function slide04() {
+      const list = RECAP_DATA.projects.top || [];
+      const top = list[0];
+      if (!top) return `<div class="r1"><h2 class="headline">—</h2></div>`;
+
+      if (projQuizPicked === null && list.length >= 2) {
+        // Deterministic shuffle of top 3 projects
+        const choices = list.slice(0, 3);
+        const order = [1, 0, 2].filter((i) => choices[i]);
+        const btns = order.map((idx, pos) => `
+          <button class="quiz-opt" data-interactive="1" onclick="pickProjQuiz(${idx})">
+            <span><span class="q-idx">0${pos + 1}</span>${esc(getProjName(choices[idx].name, idx))}</span>
+            <span style="opacity:0.45;">→</span>
+          </button>
+        `).join("");
+        return `
+          <div class="r1" style="margin-top:16px;">
+            <div class="kicker">${t().s4Kicker}</div>
+            <h2 class="headline">${t().s4QuizQ}</h2>
+            <p class="subcopy">${t().s4QuizHint}</p>
+          </div>
+          <div class="r2 quiz-stack">${btns}</div>
+          <div class="r3" style="font-family:var(--font-mono);font-size:10.5px;color:var(--dim);text-align:center;">
+            ${RECAP_DATA.projects.total_count} ${t().projects.toLowerCase()} · ${RECAP_DATA.meta.year}
+          </div>
+        `;
+      }
+
+      const isRight = projQuizPicked === 0;
+      const maxS = top.steps || 1;
+      const bars = list.slice(0, 5).map((p, i) => `
+        <div class="rank-row">
+          <div class="rank-top">
+            <span class="rank-name"><span style="font-family:var(--font-mono);color:var(--dim);margin-right:6px;">0${i+1}</span>${esc(getProjName(p.name, i))}</span>
+            <span class="rank-val">${fmtNum(p.steps)} ${t().steps}</span>
+          </div>
+          <div class="rank-bar-bg"><div class="rank-bar-fg" style="width:${Math.max(8, Math.round(p.steps/maxS*100))}%;opacity:${i===0?1:0.5};"></div></div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="r1" style="margin-top:6px;">
+          <div class="kicker">${projQuizPicked !== null ? (isRight ? t().s4Right : t().s4Wrong(getProjName(top.name, 0))) : t().s4Kicker}</div>
+          <div style="font-family:var(--font-serif);font-style:italic;font-size:1.3rem;color:var(--muted);">${t().s4TopTitle}</div>
+          <h2 class="headline" style="color:var(--t2);word-break:break-word;margin-top:4px;">${esc(getProjName(top.name, 0))}</h2>
+          <p class="subcopy" style="margin-top:6px;">${t().s4Share(top.share_pct, RECAP_DATA.projects.total_count)}</p>
+        </div>
+
+        <div class="r2 glass-card">
+          <div class="rank-list">${bars}</div>
+        </div>
+
+        <div class="r3"></div>
+      `;
+    }
+
+    function slide05() {
+      const tp = RECAP_DATA.temporal;
+      const peakM = (tp.busiest_month.month || 1) - 1;
+      return `
+        <div class="r1">
+          <div class="kicker">${t().s5Kicker}</div>
+          <h2 class="headline">${t().s5Title} <span class="serif-accent">${t().s5Serif}</span></h2>
+        </div>
+
+        <div class="r2" style="margin:2px 0;">
+          ${buildMiniClockSVG(tp.hourly_steps, tp.peak_hour)}
+        </div>
+
+        <div class="r3 stat-grid-2">
+          <div class="glass-card" style="padding:12px 14px;">
+            <div class="stat-mini-lbl">${t().s5Streak}</div>
+            <div class="stat-mini-val" style="color:var(--t1);">${tp.longest_streak.days} ${t().days}</div>
+          </div>
+          <div class="glass-card" style="padding:12px 14px;">
+            <div class="stat-mini-lbl">${t().s5Busiest}</div>
+            <div class="stat-mini-val" style="font-size:1.25rem;">${t().monthsFull[peakM]}</div>
+          </div>
+        </div>
+
+        <div class="r4 glass-card" style="padding:12px 14px;">
+          <div class="stat-mini-lbl">${t().s5Heatmap}</div>
+          ${buildYearHeatmapHTML()}
+        </div>
+      `;
+    }
+
+    function slide06() {
+      const ar = RECAP_DATA.arsenal;
+      const topModel = RECAP_DATA.models.top?.[0];
+      return `
+        <div class="r1" style="margin-top:6px;">
+          <div class="kicker">${t().s6Kicker}</div>
+          <h2 class="headline">${t().s6Title} <span class="serif-accent">${t().s6Serif}</span></h2>
+        </div>
+
+        <div class="r2" style="margin:8px 0;">
+          <div class="mega-num" data-count="${ar.commands_run}">0</div>
+          <div class="stat-mini-lbl" style="margin-top:6px;color:var(--text);">${t().s6Cmd}</div>
+        </div>
+
+        <div class="r3 stat-grid-2">
+          <div class="glass-card" style="padding:13px 15px;">
+            <div class="stat-mini-lbl">${t().s6Edit}</div>
+            <div class="stat-mini-val" data-count="${ar.files_edited}">0</div>
+          </div>
+          <div class="glass-card" style="padding:13px 15px;">
+            <div class="stat-mini-lbl">${t().s6Mcp}</div>
+            <div class="stat-mini-val" style="color:var(--t2);" data-count="${ar.mcp_calls}">0</div>
+          </div>
+        </div>
+
+        <div class="r4 glass-card">
+          <div class="stat-mini-lbl">${t().s6ModelTop}</div>
+          <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:800;color:var(--t1);margin-top:2px;">${topModel ? esc(topModel.name) : "—"}</div>
+          <p class="subcopy" style="font-size:12px;margin-top:6px;">${t().s6Thinking(fmtCompact(RECAP_DATA.tokens.thinking_words))}</p>
+        </div>
+      `;
+    }
+
+    function slide07() {
+      const v = RECAP_DATA.voice;
+      const words = v.top_words || [];
+      const topW = words[0];
+
+      if (wordQuizPicked === null && words.length >= 3) {
+        const choices = words.slice(0, 3);
+        const order = [2, 0, 1];
+        const btns = order.map((idx, pos) => `
+          <button class="quiz-opt" data-interactive="1" onclick="pickWordQuiz(${idx})">
+            <span><span class="q-idx">0${pos + 1}</span>“${esc(choices[idx].word)}”</span>
+            <span style="opacity:0.45;">→</span>
+          </button>
+        `).join("");
+        return `
+          <div class="r1" style="margin-top:16px;">
+            <div class="kicker">${t().s7Kicker}</div>
+            <h2 class="headline">${t().s7QuizQ(fmtNum(topW.count))}</h2>
+            <p class="subcopy">${t().s4QuizHint}</p>
+          </div>
+          <div class="r2 quiz-stack">${btns}</div>
+          <div class="r3" style="font-family:var(--font-mono);font-size:10.5px;color:var(--dim);text-align:center;">
+            ${fmtNum(RECAP_DATA.overview.total_prompts)} prompts · TR ${v.tr_pct}% / EN ${v.en_pct}%
+          </div>
+        `;
+      }
+
+      const isRight = wordQuizPicked === 0;
+      const stamps = words.slice(1, 9).map((w, i) =>
+        `<span class="stamp ${i < 2 ? 'hot' : ''}">${esc(w.word)} <span style="opacity:0.65;">×${w.count}</span></span>`
+      ).join("");
+
+      return `
+        <div class="r1" style="margin-top:6px;">
+          <div class="kicker">${wordQuizPicked !== null ? (isRight ? t().s7Right : t().s7Wrong(topW?.word || "")) : t().s7Kicker}</div>
+          <div class="mega-num" style="font-size:clamp(2.8rem,11vw,4.1rem);text-transform:uppercase;margin-top:6px;">“${esc(topW?.word || "—")}”</div>
+          <div class="serif-accent" style="font-size:1.7rem;margin-top:4px;">${topW ? t().s7Said(fmtNum(topW.count)) : ""}</div>
+        </div>
+
+        <div class="r2 glass-card">
+          <div class="stat-mini-lbl">${t().s7Lang}</div>
+          <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;margin:8px 0;">
+            <div style="width:${v.tr_pct}%;background:var(--t1);"></div>
+            <div style="width:${v.en_pct}%;background:var(--t2);"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;">
+            <span>TR <strong>${v.tr_pct}%</strong></span>
+            <span>EN <strong>${v.en_pct}%</strong></span>
+          </div>
+        </div>
+
+        <div class="r3 glass-card">
+          <div class="stat-mini-lbl">${t().s7OtherWords}</div>
+          <div class="stamp-cloud">${stamps}</div>
+        </div>
+      `;
+    }
+
+    function slide08() {
+      const hi = RECAP_DATA.highlights;
+      const boss = hi.boss_fight;
+      const mar = hi.longest_marathon;
+      return `
+        <div class="r1" style="margin-top:4px;">
+          <div class="kicker">${t().s8Kicker}</div>
+          <h2 class="headline">${t().s8Title} <span class="serif-accent">${t().s8Serif}</span></h2>
+        </div>
+
+        <div class="r2 ticket">
+          <div class="stat-mini-lbl" style="color:var(--t1);">${t().s8Boss}</div>
+          <div style="font-family:var(--font-display);font-size:1.85rem;font-weight:800;margin-top:2px;">${fmtNum(boss.steps)} ${t().steps}</div>
+          <div style="font-size:13.5px;font-weight:600;margin-top:6px;line-height:1.35;">${esc(getMissionName(boss.title, 0))}</div>
+          <div class="ticket-divider"></div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);">
+            <span>${esc(getProjName(boss.workspace, 0))}</span>
+            <span>${fmtDate(boss.date)}</span>
+          </div>
+        </div>
+
+        <div class="r3 ticket">
+          <div class="stat-mini-lbl" style="color:var(--t2);">${t().s8Marathon}</div>
+          <div style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;margin-top:2px;">${mar ? fmtDur(mar.minutes) : "—"}</div>
+          <div style="font-size:13px;font-weight:600;margin-top:6px;line-height:1.35;">${mar ? esc(getMissionName(mar.title, 1)) : "—"}</div>
+          <div class="ticket-divider"></div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);">
+            <span>${mar ? esc(getProjName(mar.workspace, 1)) : "—"}</span>
+            <span>${mar ? fmtNum(mar.steps) + " " + t().steps : ""}</span>
+          </div>
+        </div>
+
+        <div class="r4" style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--muted);padding:0 4px;">
+          <span>${t().s8First}: ${fmtDate(hi.first_mission?.date)}</span>
+          <span>${t().s8Latest}: ${fmtDate(hi.latest_mission?.date)}</span>
+        </div>
+      `;
+    }
+
+    function slide09() {
+      const a = RECAP_DATA.archetype;
+      const meta = t().archetypes[a.code] || t().archetypes.zero_g_builder;
+      const keys = ["velocity", "depth", "nocturnal", "polymath", "orchestration"];
+      const traitRows = keys.map((k) => `
+        <div style="display:grid;grid-template-columns:76px 1fr 28px;gap:8px;align-items:center;font-family:var(--font-mono);font-size:10px;">
+          <span style="color:var(--muted);">${t().traits[k]}</span>
+          <div class="rank-bar-bg" style="height:5px;"><div class="rank-bar-fg" style="width:${a.traits[k]}%;"></div></div>
+          <span style="text-align:right;font-weight:700;">${a.traits[k]}</span>
+        </div>
+      `).join("");
+
+      return `
+        <div class="r1">
+          <div class="kicker">${t().s9Kicker}</div>
+        </div>
+
+        <div class="r2 holo-scene" data-interactive="1">
+          <div class="holo-card" id="holoCard">
+            <div class="holo-glare"></div>
+            <div class="holo-foil"></div>
+            <div class="holo-inner">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10px;color:var(--t2);letter-spacing:0.12em;">
+                <span>SERIES // ${RECAP_DATA.meta.year}</span>
+                <span>#AG-${String(RECAP_DATA.overview.total_conversations).padStart(3,"0")}</span>
+              </div>
+
+              <!-- Geometric Emblem -->
+              <svg viewBox="0 0 120 76" style="width:92px;height:58px;margin:12px 0 8px;display:block;">
+                <circle cx="60" cy="38" r="28" fill="none" stroke="var(--t2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+                <ellipse cx="60" cy="38" rx="46" ry="15" transform="rotate(-18 60 38)" fill="none" stroke="var(--t1)" stroke-width="1.6"/>
+                <circle cx="60" cy="38" r="9" fill="var(--text)"/>
+              </svg>
+
+              <div style="font-family:var(--font-display);font-size:1.85rem;font-weight:800;line-height:1.02;letter-spacing:-0.03em;">${esc(meta.name)}</div>
+              <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:8px;">${esc(meta.tag)}</p>
+
+              <div style="display:flex;flex-direction:column;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);">
+                ${traitRows}
+              </div>
+
+              <div style="display:flex;justify-content:space-between;margin-top:14px;font-family:var(--font-mono);font-size:9.5px;color:var(--dim);">
+                <span>${esc(getUser().toUpperCase())}</span>
+                <span>${fmtCompact(RECAP_DATA.tokens.total_tokens)} TOKENS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="r3" style="font-family:var(--font-mono);font-size:10px;color:var(--muted);text-align:center;">
+          ✦ ${t().s9Hint}
+        </div>
+      `;
+    }
+
+    function slide10() {
+      return `
+        <div class="r1">
+          <div class="kicker">${t().s10Kicker}</div>
+          <h2 class="headline" style="font-size:1.8rem;">${t().s10Title} <span class="serif-accent">${t().s10Serif}</span></h2>
+        </div>
+
+        <div class="r2 poster-preview">
+          <canvas id="posterCanvas"></canvas>
+        </div>
+
+        <div class="r3" data-interactive="1">
+          <div class="opt-pills">
+            <button class="opt-pill ${posterTheme==='dark'?'active':''}" onclick="setPosterTheme('dark')">${t().s10Dark}</button>
+            <button class="opt-pill ${posterTheme==='light'?'active':''}" onclick="setPosterTheme('light')">${t().s10Light}</button>
+            <button class="opt-pill ${posterFormat==='story'?'active':''}" onclick="setPosterFormat('story')">${t().s10Story}</button>
+            <button class="opt-pill ${posterFormat==='wide'?'active':''}" onclick="setPosterFormat('wide')">${t().s10Wide}</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <button class="cta-btn" style="padding:12px;" onclick="downloadPoster()">${t().s10Download}</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+              <button class="cta-btn secondary" id="btnCopyText" onclick="copyTextSummary()">${t().s10Copy}</button>
+              <button class="cta-btn secondary" onclick="replayReel()">${t().s10Replay}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const SLIDES = [slide01, slide02, slide03, slide04, slide05, slide06, slide07, slide08, slide09, slide10];
+
+    /* ============================================================
+       CANVAS THERMAL TOPOGRAPHIC POSTER GENERATOR (9:16 & 16:9)
+       ============================================================ */
+    function drawPosterCanvas(canvasId = "posterCanvas") {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const wide = posterFormat === "wide";
+      const W = wide ? 1200 : 1080;
+      const H = wide ? 675 : 1920;
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const dark = posterTheme === "dark";
+      const bg = dark ? "#161619" : "#f5f1e8";
+      const cardBg = dark ? "rgba(255,255,255,0.06)" : "rgba(18,18,22,0.055)";
+      const border = dark ? "rgba(255,255,255,0.14)" : "rgba(18,18,22,0.14)";
+      const fg = dark ? "#faf8f5" : "#151518";
+      const muted = dark ? "rgba(250,248,245,0.62)" : "rgba(21,21,24,0.62)";
+      const c1 = dark ? "#ff6b4a" : "#e14824";
+      const c2 = dark ? "#5eead4" : "#0f766e";
+      const c3 = dark ? "#a78bfa" : "#6d28d9";
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Thermal rim glows
+      const g1 = ctx.createRadialGradient(W * 0.2, H * 0.06, 20, W * 0.2, H * 0.06, W * 0.8);
+      g1.addColorStop(0, dark ? "rgba(255,107,74,0.34)" : "rgba(255,107,74,0.18)");
+      g1.addColorStop(1, "transparent");
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(W * 0.85, H * 0.92, 20, W * 0.85, H * 0.92, W * 0.85);
+      g2.addColorStop(0, dark ? "rgba(94,234,212,0.28)" : "rgba(15,118,110,0.14)");
+      g2.addColorStop(1, "transparent");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+      // Baked Topographic Contour Lines
+      for (let r = 0; r < 10; r++) {
+        ctx.beginPath();
+        const radBase = (wide ? 90 : 120) + r * (wide ? 54 : 78);
+        for (let i = 0; i <= 80; i++) {
+          const a = (i / 80) * Math.PI * 2;
+          const rad = radBase + Math.sin(a * 3 + r * 0.5) * 32 + Math.cos(a * 5 - r * 0.3) * 16;
+          const x = W * 0.65 + Math.cos(a) * rad;
+          const y = H * 0.42 + Math.sin(a) * rad * 1.15;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = r % 2 === 0 ? c1 : c2;
+        ctx.globalAlpha = dark ? 0.14 : 0.12;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      const d = RECAP_DATA;
+      const archMeta = t().archetypes[d.archetype.code] || t().archetypes.zero_g_builder;
+      const topProj = d.projects.top?.[0];
+      const topWord = d.voice.top_words?.[0];
+      const pad = wide ? 56 : 78;
+
+      const rr = (x, y, w, h, rad) => {
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
+      };
+
+      const box = (x, y, w, h, lbl, val, sub, hl = false) => {
+        ctx.fillStyle = cardBg; ctx.strokeStyle = hl ? c1 : border; ctx.lineWidth = hl ? 2.5 : 1.5;
+        rr(x, y, w, h, 26); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = muted; ctx.font = '600 18px "JetBrains Mono", monospace';
+        ctx.fillText(lbl.toUpperCase(), x + 28, y + 46);
+        ctx.fillStyle = hl ? c1 : fg; ctx.font = `800 ${wide ? 42 : 58}px "Bricolage Grotesque", sans-serif`;
+        ctx.fillText(val, x + 28, y + (wide ? 104 : 128));
+        if (sub) {
+          ctx.fillStyle = muted; ctx.font = '500 20px "Inter", sans-serif';
+          ctx.fillText(sub, x + 28, y + (wide ? 136 : 168));
+        }
+      };
+
+      // Top Header
+      ctx.fillStyle = c1;
+      ctx.beginPath(); ctx.arc(pad + 8, pad + 8, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = fg; ctx.font = '600 20px "JetBrains Mono", monospace';
+      ctx.fillText(`ANTIGRAVITY // RECAP ${d.meta.year}`, pad + 28, pad + 15);
+      ctx.textAlign = "right"; ctx.fillStyle = muted;
+      ctx.fillText(getUser().toUpperCase(), W - pad, pad + 15);
+      ctx.textAlign = "left";
+
+      if (!wide) {
+        // 9:16 STORY POSTER (1080 x 1920)
+        ctx.fillStyle = fg;
+        ctx.font = '800 84px "Bricolage Grotesque", sans-serif';
+        ctx.fillText(archMeta.name, pad, pad + 148);
+        ctx.fillStyle = c2;
+        ctx.font = 'italic 40px "Instrument Serif", Georgia, serif';
+        ctx.fillText(archMeta.tag.slice(0, 56), pad, pad + 206);
+
+        const gw = (W - pad * 2 - 24) / 2;
+        const gh = 204;
+        let y = pad + 280;
+
+        box(pad, y, gw, gh, t().s2Title, fmtNum(d.overview.total_steps), `${fmtNum(d.overview.total_conversations)} ${t().convs}`, true);
+        box(pad + gw + 24, y, gw, gh, t().s3Kicker.slice(6), fmtCompact(d.tokens.total_tokens), `Cache ${d.tokens.cache_hit_rate}%`);
+
+        y += gh + 24;
+        box(pad, y, gw, gh, t().s4TopTitle, topProj ? getProjName(topProj.name, 0).slice(0, 14) : "—", topProj ? `${fmtNum(topProj.steps)} ${t().steps}` : "");
+        box(pad + gw + 24, y, gw, gh, t().s5Peak, `${String(d.temporal.peak_hour).padStart(2,"0")}:00`, `${t().s5Streak}: ${d.temporal.longest_streak.days} ${t().days}`);
+
+        y += gh + 24;
+        box(pad, y, gw, gh, t().s6Cmd, fmtNum(d.arsenal.commands_run), `${fmtNum(d.arsenal.files_edited)} ${t().s6Edit.toLowerCase()}`);
+        box(pad + gw + 24, y, gw, gh, "TOP WORD", topWord ? `"${topWord.word.toUpperCase()}"` : "—", topWord ? `×${fmtNum(topWord.count)}` : "");
+
+        // Monthly Rhythm Strip
+        y += gh + 32;
+        const mh = 290;
+        ctx.fillStyle = cardBg; ctx.strokeStyle = border; ctx.lineWidth = 1.5;
+        rr(pad, y, W - pad * 2, mh, 26); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = muted; ctx.font = '600 18px "JetBrains Mono", monospace';
+        ctx.fillText("2026 MOMENTUM", pad + 30, y + 46);
+
+        const maxM = Math.max(...d.temporal.monthly_steps, 1);
+        const bw = (W - pad * 2 - 60 - 11 * 12) / 12;
+        const pk = (d.temporal.busiest_month.month || 1) - 1;
+        d.temporal.monthly_steps.forEach((v, i) => {
+          const bh = Math.max(10, (v / maxM) * 155);
+          const bx = pad + 30 + i * (bw + 12);
+          const by = y + 230 - bh;
+          ctx.fillStyle = i === pk ? c1 : (dark ? "rgba(255,255,255,0.22)" : "rgba(21,21,24,0.22)");
+          rr(bx, by, bw, bh, 8); ctx.fill();
+          ctx.fillStyle = i === pk ? c1 : muted;
+          ctx.font = '600 15px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.fillText(t().monthsShort[i], bx + bw / 2, y + 262);
+        });
+        ctx.textAlign = "left";
+
+        // Footer Stamp
+        ctx.fillStyle = muted; ctx.font = '600 20px "JetBrains Mono", monospace';
+        ctx.fillText(`TR ${d.voice.tr_pct}% · EN ${d.voice.en_pct}%   //   ${d.overview.unique_projects} PROJECTS`, pad, H - pad);
+        ctx.textAlign = "right"; ctx.fillStyle = c2;
+        ctx.fillText("#ANTIGRAVITYRECAP2026", W - pad, H - pad);
+        ctx.textAlign = "left";
+      } else {
+        // 16:9 WIDE POSTER (1200 x 675)
+        ctx.fillStyle = fg; ctx.font = '800 56px "Bricolage Grotesque", sans-serif';
+        ctx.fillText(archMeta.name, pad, pad + 90);
+        ctx.fillStyle = c2; ctx.font = 'italic 26px "Instrument Serif", Georgia, serif';
+        ctx.fillText(archMeta.tag.slice(0, 74), pad, pad + 128);
+
+        const gw = (W - pad * 2 - 32) / 3;
+        const gh = 158;
+        let y = pad + 162;
+
+        box(pad, y, gw, gh, t().s2Title, fmtNum(d.overview.total_steps), `${fmtNum(d.overview.total_conversations)} ${t().convs}`, true);
+        box(pad + gw + 16, y, gw, gh, "TOKENS", fmtCompact(d.tokens.total_tokens), `Cache ${d.tokens.cache_hit_rate}%`);
+        box(pad + (gw + 16) * 2, y, gw, gh, t().s4TopTitle, topProj ? getProjName(topProj.name, 0).slice(0, 14) : "—", topProj ? `${topProj.share_pct}%` : "");
+
+        y += gh + 18;
+        box(pad, y, gw, gh, t().s5Peak, `${String(d.temporal.peak_hour).padStart(2,"0")}:00`, `${d.temporal.longest_streak.days} ${t().days}`);
+        box(pad + gw + 16, y, gw, gh, t().s6Cmd, fmtNum(d.arsenal.commands_run), `${fmtNum(d.arsenal.files_edited)} edits`);
+        box(pad + (gw + 16) * 2, y, gw, gh, "TOP WORD", topWord ? `"${topWord.word.toUpperCase()}"` : "—", topWord ? `×${topWord.count}` : "");
+
+        ctx.fillStyle = muted; ctx.font = '600 16px "JetBrains Mono", monospace';
+        ctx.fillText(`TR ${d.voice.tr_pct}% · EN ${d.voice.en_pct}%   //   ${d.overview.unique_projects} PROJECTS`, pad, H - pad + 12);
+        ctx.textAlign = "right"; ctx.fillStyle = c2;
+        ctx.fillText("#ANTIGRAVITYRECAP2026", W - pad, H - pad + 12);
+        ctx.textAlign = "left";
+      }
+    }
+
+    /* ============================================================
+       BENTO FULL OVERVIEW RENDERER
+       ============================================================ */
+    function renderBento() {
+      const d = RECAP_DATA;
+      const archMeta = t().archetypes[d.archetype.code] || t().archetypes.zero_g_builder;
+      const topProjects = (d.projects.top || []).slice(0, 6);
+      const maxS = topProjects[0]?.steps || 1;
+      const projBars = topProjects.map((p, i) => `
+        <div class="rank-row">
+          <div class="rank-top">
+            <span class="rank-name">${esc(getProjName(p.name, i))}</span>
+            <span class="rank-val">${fmtNum(p.steps)} ${t().steps} (${p.share_pct}%)</span>
+          </div>
+          <div class="rank-bar-bg"><div class="rank-bar-fg" style="width:${Math.max(5, Math.round(p.steps/maxS*100))}%;"></div></div>
+        </div>
+      `).join("");
+
+      const words = (d.voice.top_words || []).slice(0, 10).map((w, i) =>
+        `<span class="stamp ${i===0?'hot':''}">${esc(w.word)} ×${w.count}</span>`
+      ).join("");
+
+      document.getElementById("bentoStage").innerHTML = `
+        <div class="b-card span-8">
+          <div class="kicker">${t().s1Kicker}</div>
+          <h1 class="headline">${esc(archMeta.name)} <span class="serif-accent">// ${d.meta.year}</span></h1>
+          <p class="subcopy">${esc(archMeta.tag)}</p>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;">
+            <div class="glass-card" style="padding:12px;"><div class="stat-mini-lbl">${t().s2Title}</div><div class="stat-mini-val" style="color:var(--t1);">${fmtNum(d.overview.total_steps)}</div></div>
+            <div class="glass-card" style="padding:12px;"><div class="stat-mini-lbl">${t().s2Convs}</div><div class="stat-mini-val">${fmtNum(d.overview.total_conversations)}</div></div>
+            <div class="glass-card" style="padding:12px;"><div class="stat-mini-lbl">TOKENS</div><div class="stat-mini-val" style="color:var(--t2);">${fmtCompact(d.tokens.total_tokens)}</div></div>
+            <div class="glass-card" style="padding:12px;"><div class="stat-mini-lbl">${t().s5Streak}</div><div class="stat-mini-val">${d.temporal.longest_streak.days} ${t().days}</div></div>
+          </div>
+        </div>
+        <div class="b-card span-4" style="display:flex;flex-direction:column;justify-content:center;align-items:center;">
+          ${buildMiniClockSVG(d.temporal.hourly_steps, d.temporal.peak_hour)}
+        </div>
+        <div class="b-card span-6">
+          <div class="kicker">${t().s4TopTitle}</div>
+          <div class="rank-list" style="margin-top:10px;">${projBars}</div>
+        </div>
+        <div class="b-card span-6">
+          <div class="kicker">${t().s7OtherWords}</div>
+          <div class="stamp-cloud">${words}</div>
+          <div style="margin-top:18px;">
+            <div class="stat-mini-lbl">${t().s5Heatmap}</div>
+            ${buildYearHeatmapHTML()}
+          </div>
+        </div>
+        <div class="b-card span-12" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;">
+          <div>
+            <div class="kicker">${t().s10Kicker}</div>
+            <h3 class="headline" style="font-size:1.6rem;">${t().s10Title} <span class="serif-accent">${t().s10Serif}</span></h3>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="cta-btn" style="width:auto;" onclick="setViewMode('cinema');goSlide(9)">${t().s10Download}</button>
+            <button class="cta-btn secondary" style="width:auto;" onclick="setViewMode('cinema');goSlide(0)">${t().s1Start}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       CONTROLLER & INTERACTIONS
+       ============================================================ */
+    function applyPalette(idx) {
+      const p = CHAPTER_PALETTES[idx % CHAPTER_PALETTES.length];
+      document.documentElement.style.setProperty("--t1", p.t1);
+      document.documentElement.style.setProperty("--t2", p.t2);
+      document.documentElement.style.setProperty("--t3", p.t3);
+    }
+
+    function updateHudButtons() {
+      const btnAud = document.getElementById("btnAudioToggle");
+      btnAud.classList.toggle("playing", audioEnabled);
+      document.getElementById("lblAudioState").textContent = audioEnabled
+        ? (hasCustomTrack ? t().trackLoaded : t().soundOn)
+        : t().soundOff;
+      document.getElementById("lblPlayPause").textContent = isPlaying ? "❚❚" : "▶";
+    }
+
+    function bindHoloTilt() {
+      const card = document.getElementById("holoCard");
+      if (!card) return;
+      const move = (clientX, clientY) => {
+        const rect = card.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width;
+        const y = (clientY - rect.top) / rect.height;
+        const ry = (x - 0.5) * 24;
+        const rx = (0.5 - y) * 22;
+        card.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(1.02)`;
+        card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      };
+      const reset = () => { card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)"; };
+      card.onmousemove = (e) => move(e.clientX, e.clientY);
+      card.onmouseleave = reset;
+      card.ontouchmove = (e) => { if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); };
+      card.ontouchend = reset;
+    }
+
+    function render() {
+      document.documentElement.lang = currentLang;
+      document.getElementById("brandYear").textContent = RECAP_DATA.meta.year;
+      document.getElementById("demoBadge").classList.toggle("hidden", !RECAP_DATA.meta.is_demo);
+      document.getElementById("btnCinema").textContent = t().reel;
+      document.getElementById("btnBento").textContent = t().bento;
+      document.getElementById("btnCinema").classList.toggle("active", viewMode === "cinema");
+      document.getElementById("btnBento").classList.toggle("active", viewMode === "bento");
+      document.getElementById("btnTr").classList.toggle("active", currentLang === "tr");
+      document.getElementById("btnEn").classList.toggle("active", currentLang === "en");
+      document.getElementById("lblPrivacy").textContent = t().privacy;
+      document.getElementById("dotPrivacy").textContent = privacyMode ? "●" : "○";
+      document.getElementById("btnPrivacy").classList.toggle("active", privacyMode);
+      document.getElementById("lblMusic").textContent = t().music;
+      document.getElementById("btnMusicUpload").classList.toggle("active", hasCustomTrack);
+
+      document.body.classList.toggle("overview-mode", viewMode === "bento");
+      document.getElementById("cinemaStage").classList.toggle("hidden", viewMode !== "cinema");
+      document.getElementById("bentoStage").classList.toggle("hidden", viewMode !== "bento");
+
+      applyPalette(viewMode === "cinema" ? currentSlide : 0);
+
+      if (viewMode === "cinema") {
+        document.getElementById("hudSlideNum").textContent = `${String(currentSlide + 1).padStart(2,"0")} / ${SLIDES.length}`;
+        document.getElementById("hudUser").textContent = getUser().toUpperCase().slice(0, 14);
+        document.getElementById("btnPrev").disabled = currentSlide === 0;
+        document.getElementById("btnNext").disabled = currentSlide === SLIDES.length - 1;
+
+        document.getElementById("progressRail").innerHTML = SLIDES.map((_, i) => `
+          <div class="p-seg ${i < currentSlide ? 'done' : ''}" data-idx="${i}" onclick="goSlide(${i})">
+            <div class="p-fill" style="width:${i < currentSlide ? 100 : 0}%;"></div>
+          </div>
+        `).join("");
+
+        const body = document.getElementById("storyBody");
+        body.innerHTML = SLIDES[currentSlide]();
+        body.scrollTop = 0;
+        animateCounters(body);
+        updateHudButtons();
+
+        if (currentSlide === 8) bindHoloTilt();
+        if (currentSlide === 9) requestAnimationFrame(() => drawPosterCanvas("posterCanvas"));
+        requestAnimationFrame(resizeTopo);
+      } else {
+        renderBento();
+      }
+    }
+
+    function goSlide(idx, fromAuto = false) {
+      currentSlide = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      slideElapsed = 0;
+      if (currentSlide === 9) isPlaying = false;
+      render();
+    }
+
+    function startReelExperience() {
+      isPlaying = true;
+      toggleAudio(true);
+      goSlide(1);
+    }
+
+    function replayReel() {
+      projQuizPicked = null;
+      wordQuizPicked = null;
+      isPlaying = true;
+      goSlide(0);
+    }
+
+    function pickProjQuiz(idx) { projQuizPicked = idx; slideElapsed = 0; render(); }
+    function pickWordQuiz(idx) { wordQuizPicked = idx; slideElapsed = 0; render(); }
+    function setViewMode(m) { viewMode = m; if (m === "bento") isPlaying = false; render(); }
+    function setPosterTheme(th) { posterTheme = th; render(); }
+    function setPosterFormat(fm) { posterFormat = fm; render(); }
+
+    function downloadPoster() {
+      drawPosterCanvas("posterCanvas");
+      const c = document.getElementById("posterCanvas");
+      if (!c) return;
+      const a = document.createElement("a");
+      a.download = `antigravity-recap-${RECAP_DATA.meta.year}-${posterFormat}-${currentLang}.png`;
+      a.href = c.toDataURL("image/png");
+      a.click();
+    }
+
+    function copyTextSummary() {
+      const d = RECAP_DATA;
+      const archMeta = t().archetypes[d.archetype.code] || t().archetypes.zero_g_builder;
+      const topProj = d.projects.top?.[0] ? getProjName(d.projects.top[0].name, 0) : "-";
+      const topWord = d.voice.top_words?.[0];
+      const lines = currentLang === "tr" ? [
+        `🚀 AntiGravity Recap ${d.meta.year} — ${archMeta.name}`,
+        `• ${fmtNum(d.overview.total_steps)} ajan adımı · ${fmtNum(d.overview.total_conversations)} sohbet`,
+        `• ${fmtCompact(d.tokens.total_tokens)} token (Cache: %${d.tokens.cache_hit_rate})`,
+        `• Zirve Proje: ${topProj} (${d.overview.unique_projects} proje)`,
+        topWord ? `• İmza Kelime: "${topWord.word}" (×${topWord.count})` : "",
+        `#AntiGravityRecap2026`
+      ].filter(Boolean) : [
+        `🚀 AntiGravity Recap ${d.meta.year} — ${archMeta.name}`,
+        `• ${fmtNum(d.overview.total_steps)} agent steps · ${fmtNum(d.overview.total_conversations)} sessions`,
+        `• ${fmtCompact(d.tokens.total_tokens)} tokens (${d.tokens.cache_hit_rate}% cache hit)`,
+        `• Primary Orbit: ${topProj} (${d.overview.unique_projects} projects)`,
+        topWord ? `• Signature Word: "${topWord.word}" (×${topWord.count})` : "",
+        `#AntiGravityRecap2026`
+      ].filter(Boolean);
+      navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+        const b = document.getElementById("btnCopyText");
+        if (b) { b.textContent = t().s10Copied; setTimeout(() => { b.textContent = t().s10Copy; }, 2000); }
+      });
+    }
+
+    /* ============================================================
+       EVENTS (Tap Left/Right Story, Swipe, Keyboard, Pointer Warp)
+       ============================================================ */
+    document.getElementById("btnCinema").onclick = () => setViewMode("cinema");
+    document.getElementById("btnBento").onclick = () => setViewMode("bento");
+    document.getElementById("btnTr").onclick = () => { currentLang = "tr"; render(); };
+    document.getElementById("btnEn").onclick = () => { currentLang = "en"; render(); };
+    document.getElementById("btnPrivacy").onclick = () => { privacyMode = !privacyMode; render(); };
+    document.getElementById("btnPrev").onclick = () => goSlide(currentSlide - 1);
+    document.getElementById("btnNext").onclick = () => goSlide(currentSlide + 1);
+    document.getElementById("btnAudioToggle").onclick = (e) => { e.stopPropagation(); toggleAudio(); };
+    document.getElementById("btnPlayPause").onclick = (e) => { e.stopPropagation(); isPlaying = !isPlaying; updateHudButtons(); };
+
+    document.getElementById("btnMusicUpload").onclick = () => document.getElementById("inputMusic").click();
+    document.getElementById("inputMusic").onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      loadTrackFromSrc(URL.createObjectURL(f));
+    };
+
+    document.getElementById("btnJson").onclick = () => document.getElementById("inputJson").click();
+    document.getElementById("inputJson").onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(String(r.result));
+          if (!parsed.overview || !parsed.temporal) throw new Error();
+          RECAP_DATA = parsed;
+          projQuizPicked = null; wordQuizPicked = null;
+          goSlide(0);
+        } catch (_) { alert("Invalid AntiGravity Recap JSON"); }
+      };
+      r.readAsText(f);
+    };
+
+    // Story Frame Tap Navigation + Pointer Contour Warp + Swipe
+    const phoneFrame = document.getElementById("phoneFrame");
+    phoneFrame.addEventListener("pointermove", (e) => {
+      const rect = phoneFrame.getBoundingClientRect();
+      targetPX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      targetPY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    });
+
+    let touchX = null, touchY = null;
+    phoneFrame.addEventListener("touchstart", (e) => {
+      touchX = e.changedTouches[0]?.clientX ?? null;
+      touchY = e.changedTouches[0]?.clientY ?? null;
+    }, { passive: true });
+    phoneFrame.addEventListener("touchend", (e) => {
+      if (touchX === null) return;
+      const dx = (e.changedTouches[0]?.clientX ?? 0) - touchX;
+      const dy = Math.abs((e.changedTouches[0]?.clientY ?? 0) - (touchY ?? 0));
+      if (Math.abs(dx) > 48 && Math.abs(dx) > dy) {
+        if (dx < 0) goSlide(currentSlide + 1);
+        else goSlide(currentSlide - 1);
+      }
+      touchX = null;
+    }, { passive: true });
+
+    // Instagram/Spotify-style left/right tap zones inside the 9:16 frame
+    document.getElementById("storyBody").addEventListener("click", (e) => {
+      if (e.target.closest("button, a, input, [data-interactive='1']")) return;
+      const rect = phoneFrame.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.30) goSlide(currentSlide - 1);
+      else goSlide(currentSlide + 1);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (viewMode !== "cinema") return;
+      if (e.key === "ArrowRight") goSlide(currentSlide + 1);
+      if (e.key === "ArrowLeft") goSlide(currentSlide - 1);
+      if (e.key === " ") { e.preventDefault(); isPlaying = !isPlaying; updateHudButtons(); }
+    });
+
+    window.addEventListener("resize", resizeTopo);
+
+    render();
+    resizeTopo();
+    requestAnimationFrame(drawTopoFrame);
+  </script>
+</body>
+</html>
