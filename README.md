@@ -15,7 +15,7 @@
 ## Features / Özellikler
 
 - **9:16 Vertical Cinema Reel (Mobile & PC):** Full-bleed Story/Reels experience on phones, framed in an ambient dark cinema stage on desktop — with auto-play progress rail, tap left/right navigation, swipe gestures, and a full **Bento** overview toggle.
-- **2026 Thermal Topographic Canvas:** Real-time cursor- and audio-reactive topographic contour terrain with heat-map rim halos and tactile film grain.
+- **Dual Live Themes (`GLASS | TOPO`):** Instantly switch between **Apple Keynote / Liquid Glass 2026** (luminous prism aurora + frosted optical glass) and **Spotify-2026 Thermal Topographic** (dark heat-map contours + film grain) right in the top bar.
 - **Audio-Reactive Engine (`--music` & Live MP3 Drop):** Ships with a built-in Web Audio ambient synth pulse, or load any `.mp3` / `.wav` track live via the `♪` button (or bake it into the standalone HTML with `--music`).
 - **Interactive Guess-to-Reveal Quizzes:** Guess your #1 project and your most-repeated catchphrase before the big reveal.
 - **365-Day Thermal Heatmap & 24h Circadian Clock:** Visualize your peak coding hour, longest streak, and full 52-week shipping rhythm.
@@ -50,6 +50,7 @@ python recap.py --demo --lang en
 | :--- | :--- | :--- |
 | `--year` | `2026` | Target year to analyze / Analiz edilecek yıl |
 | `--lang` | `tr` | Initial UI language (`tr` or `en`) / Başlangıç dili |
+| `--theme` | `liquid` | Initial theme (`liquid` Apple Liquid Glass or `thermal` Topographic) / Başlangıç teması |
 | `--name` | OS user | Custom display handle on your recap / Ekranda görünecek isim |
 | `--music` | `none` | Optional `.mp3`/`.wav`/`.ogg` track embedded for audio-reactive playback |
 | `--data-dir` | `~/.gemini/antigravity` | Custom Antigravity app data path |

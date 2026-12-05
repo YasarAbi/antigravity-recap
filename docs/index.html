@@ -6,7 +6,7 @@
   <title>AntiGravity Recap 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-theater: #0b0b0e;
@@ -738,6 +738,204 @@
     .span-6 { grid-column: span 6; }
     .span-4 { grid-column: span 4; }
 
+    /* ============================================================
+       THEME 2: APPLE KEYNOTE / LIQUID GLASS 2026
+       ============================================================ */
+    body.theme-liquid {
+      --bg-theater: #e9eef8;
+      --bg-stage: #f4f7fd;
+      --surface: rgba(255, 255, 255, 0.52);
+      --surface-strong: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.78);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0b0e18;
+      --muted: rgba(11, 14, 24, 0.62);
+      --dim: rgba(11, 14, 24, 0.42);
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body.theme-liquid .theater-glow {
+      background:
+        radial-gradient(circle at 22% 18%, color-mix(in srgb, var(--t1) 36%, transparent), transparent 46%),
+        radial-gradient(circle at 78% 82%, color-mix(in srgb, var(--t2) 34%, transparent), transparent 48%),
+        radial-gradient(circle at 60% 30%, color-mix(in srgb, var(--t3) 26%, transparent), transparent 52%);
+      filter: blur(85px);
+    }
+
+    body.theme-liquid .seg {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 20px rgba(20, 32, 72, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    body.theme-liquid .seg button { color: rgba(11, 14, 24, 0.58); }
+    body.theme-liquid .seg button.active {
+      background: #0b0e18;
+      color: #ffffff;
+    }
+
+    body.theme-liquid .chip-btn {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: rgba(11, 14, 24, 0.68);
+      box-shadow: 0 6px 18px rgba(20, 32, 72, 0.07), inset 0 1px 0 #fff;
+    }
+    body.theme-liquid .chip-btn:hover { color: #0b0e18; background: rgba(255, 255, 255, 0.85); }
+    body.theme-liquid .chip-btn.active {
+      border-color: var(--t1);
+      color: var(--t1);
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    body.theme-liquid .side-nav-btn {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      color: #0b0e18;
+      box-shadow: 0 10px 28px rgba(20, 32, 72, 0.12), inset 0 1px 0 #fff;
+    }
+
+    body.theme-liquid .phone-frame {
+      background: linear-gradient(165deg, #f8faff 0%, #eef2fb 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 34px 85px rgba(24, 38, 86, 0.18),
+        0 4px 18px rgba(24, 38, 86, 0.08),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95);
+    }
+
+    body.theme-liquid .thermal-rim {
+      background:
+        radial-gradient(ellipse 95% 45% at 25% 0%, color-mix(in srgb, var(--t1) 26%, transparent), transparent 65%),
+        radial-gradient(ellipse 90% 45% at 88% 98%, color-mix(in srgb, var(--t2) 26%, transparent), transparent 65%),
+        radial-gradient(ellipse 75% 42% at 10% 85%, color-mix(in srgb, var(--t3) 20%, transparent), transparent 64%);
+    }
+
+    body.theme-liquid .film-grain { opacity: 0; }
+
+    body.theme-liquid .p-seg { background: rgba(11, 14, 24, 0.12); }
+    body.theme-liquid .p-fill { background: #0b0e18; }
+    body.theme-liquid .hud-meta { color: rgba(11, 14, 24, 0.72); }
+
+    body.theme-liquid .hud-pill {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      color: #0b0e18;
+      box-shadow: 0 4px 14px rgba(20, 32, 72, 0.08), inset 0 1px 0 #fff;
+    }
+    body.theme-liquid .hud-pill.playing {
+      border-color: var(--t1);
+      color: var(--t1);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    body.theme-liquid .kicker { color: var(--t1); font-weight: 700; }
+
+    body.theme-liquid .mega-num {
+      background: linear-gradient(135deg, #0b0e18 10%, var(--t1) 58%, var(--t2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.theme-liquid .glass-card,
+    body.theme-liquid .ticket,
+    body.theme-liquid .b-card {
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(26px) saturate(195%);
+      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      box-shadow:
+        0 14px 36px rgba(24, 38, 86, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(72, 96, 255, 0.08);
+    }
+
+    body.theme-liquid .ticket-divider { border-top-color: rgba(11, 14, 24, 0.14); }
+
+    body.theme-liquid .quiz-opt {
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      color: #0b0e18;
+      box-shadow: 0 10px 26px rgba(24, 38, 86, 0.08), inset 0 1.5px 0 #fff;
+    }
+    body.theme-liquid .quiz-opt:hover {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: var(--t1);
+    }
+    body.theme-liquid .quiz-opt .q-idx { color: var(--t1); }
+
+    body.theme-liquid .cta-btn {
+      background: linear-gradient(135deg, #0b0e18 0%, #1d2542 100%);
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(15, 23, 54, 0.24), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    body.theme-liquid .cta-btn.secondary {
+      background: rgba(255, 255, 255, 0.68);
+      color: #0b0e18;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px rgba(20, 32, 72, 0.08), inset 0 1px 0 #fff;
+    }
+
+    body.theme-liquid .rank-bar-bg { background: rgba(11, 14, 24, 0.08); }
+    body.theme-liquid .hm-cell { background: rgba(11, 14, 24, 0.07); }
+    body.theme-liquid .hm-1 { background: color-mix(in srgb, var(--t3) 36%, #e9eef8); }
+    body.theme-liquid .hm-2 { background: color-mix(in srgb, var(--t2) 60%, #e9eef8); }
+    body.theme-liquid .hm-3 { background: var(--t1); }
+    body.theme-liquid .hm-4 { background: var(--t2); box-shadow: 0 0 8px color-mix(in srgb, var(--t2) 55%, transparent); }
+
+    body.theme-liquid .stamp {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      color: #0b0e18;
+    }
+    body.theme-liquid .stamp.hot {
+      background: linear-gradient(135deg, var(--t1), var(--t2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    body.theme-liquid .holo-card {
+      background:
+        radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--t1) 30%, rgba(255,255,255,0.85)), transparent 58%),
+        radial-gradient(circle at 86% 100%, color-mix(in srgb, var(--t2) 28%, rgba(255,255,255,0.85)), transparent 58%),
+        linear-gradient(155deg, rgba(255,255,255,0.86) 0%, rgba(238,243,255,0.72) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 26px 56px rgba(24, 38, 86, 0.16),
+        inset 0 2px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -2px 6px rgba(91, 108, 255, 0.14);
+      backdrop-filter: blur(28px) saturate(210%);
+    }
+    body.theme-liquid .holo-glare {
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255,255,255,0.85) 0%, rgba(91,108,255,0.22) 28%, transparent 64%);
+      mix-blend-mode: screen;
+    }
+
+    body.theme-liquid .opt-pill {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      color: rgba(11, 14, 24, 0.62);
+    }
+    body.theme-liquid .opt-pill.active {
+      border-color: var(--t1);
+      color: #0b0e18;
+      background: rgba(255, 255, 255, 0.95);
+      font-weight: 700;
+    }
+
+    .opt-pills-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    @media (max-width: 560px) {
+      body.theme-liquid .command-bar {
+        background: rgba(244, 247, 253, 0.84);
+        border-top: 1px solid rgba(11, 14, 24, 0.08);
+      }
+    }
+
     .hidden { display: none !important; }
 
     /* Mobile Full-Bleed Native Video Feel */
@@ -788,6 +986,10 @@
         <span class="demo-badge hidden" id="demoBadge">DEMO</span>
       </div>
       <div class="toolbar">
+        <div class="seg" role="group" aria-label="Theme">
+          <button id="btnThemeLiquid" class="active">GLASS</button>
+          <button id="btnThemeThermal">TOPO</button>
+        </div>
         <div class="seg" role="group" aria-label="Mode">
           <button id="btnCinema" class="active">REEL</button>
           <button id="btnBento">BENTO</button>
@@ -857,11 +1059,12 @@
     let RECAP_DATA = {"meta": {"version": "1.0.0", "year": 2026, "generated_at": "2026-12-28T23:42:00+03:00", "timezone": "UTC+03:00", "username": "OrbitalDev", "is_demo": true, "transcript_coverage": {"parsed": 148, "total": 186}}, "overview": {"total_conversations": 186, "root_conversations": 158, "subagent_runs": 28, "total_steps": 54820, "avg_steps_per_conv": 347.0, "unique_projects": 19, "active_days": 142, "md_artifacts": 312, "img_artifacts": 428, "total_prompts": 1190, "avg_prompt_chars": 164}, "tokens": {"input_tokens": 118400000, "cache_read_tokens": 962100000, "output_tokens": 6840000, "total_tokens": 1087340000, "cache_hit_rate": 89.0, "novels_equivalent": 59.5, "thinking_words": 482000}, "projects": {"total_count": 19, "top": [{"name": "orbital-studio", "steps": 14820, "conversations": 36, "share_pct": 29.4}, {"name": "pulse-commerce", "steps": 9410, "conversations": 24, "share_pct": 18.7}, {"name": "nebula-cli", "steps": 7120, "conversations": 19, "share_pct": 14.1}, {"name": "synth-engine", "steps": 5840, "conversations": 14, "share_pct": 11.6}, {"name": "atlas-docs", "steps": 4210, "conversations": 12, "share_pct": 8.4}, {"name": "drift-shaders", "steps": 3180, "conversations": 9, "share_pct": 6.3}, {"name": "vector-vault", "steps": 2490, "conversations": 8, "share_pct": 4.9}, {"name": "prompt-bench", "steps": 1920, "conversations": 6, "share_pct": 3.8}]}, "temporal": {"monthly_convs": [14, 11, 18, 21, 12, 9, 8, 13, 17, 19, 29, 15], "monthly_steps": [4100, 3200, 5600, 6800, 3400, 2100, 1900, 3900, 5100, 5900, 8420, 4400], "hourly_steps": [3420, 2810, 1920, 940, 380, 190, 210, 450, 980, 1640, 2290, 2610, 2180, 2490, 3120, 3580, 3210, 2740, 2390, 2860, 3410, 4120, 4690, 4210], "weekday_steps": [7420, 8610, 8140, 9280, 7890, 6920, 6560], "daily_heatmap": {"2026-01-02": 153, "2026-01-03": 179, "2026-01-05": 231, "2026-01-06": 257, "2026-01-08": 309, "2026-01-10": 361, "2026-01-11": 387, "2026-01-13": 439, "2026-01-14": 465, "2026-01-16": 517, "2026-01-19": 595, "2026-01-21": 647, "2026-01-22": 673, "2026-01-24": 725, "2026-01-27": 803, "2026-01-29": 855, "2026-01-30": 881, "2026-02-01": 716, "2026-02-03": 768, "2026-02-04": 794, "2026-02-06": 846, "2026-02-07": 872, "2026-02-09": 924, "2026-02-11": 976, "2026-02-12": 1002, "2026-02-14": 1054, "2026-02-15": 1080, "2026-02-17": 1132, "2026-02-20": 1210, "2026-02-22": 1262, "2026-02-23": 1288, "2026-02-25": 1340, "2026-02-26": 1366, "2026-02-28": 1418, "2026-03-02": 1847, "2026-03-03": 1885, "2026-03-05": 1960, "2026-03-07": 2035, "2026-03-08": 2073, "2026-03-10": 2148, "2026-03-11": 2186, "2026-03-13": 232, "2026-03-16": 345, "2026-03-18": 420, "2026-03-19": 458, "2026-03-21": 533, "2026-03-22": 571, "2026-03-24": 646, "2026-03-26": 722, "2026-03-27": 759, "2026-03-29": 835, "2026-03-30": 872, "2026-04-01": 633, "2026-04-03": 709, "2026-04-04": 746, "2026-04-06": 822, "2026-04-09": 935, "2026-04-11": 1010, "2026-04-12": 1048, "2026-04-14": 1123, "2026-04-17": 1236, "2026-04-19": 1312, "2026-04-20": 1349, "2026-04-22": 1425, "2026-04-23": 1463, "2026-04-25": 1538, "2026-04-27": 1613, "2026-04-28": 1651, "2026-04-30": 1726, "2026-05-03": 1059, "2026-05-05": 1111, "2026-05-06": 1137, "2026-05-08": 1189, "2026-05-11": 1267, "2026-05-13": 1319, "2026-05-14": 1345, "2026-05-16": 1397, "2026-05-17": 1423, "2026-05-19": 1475, "2026-05-21": 127, "2026-05-22": 153, "2026-05-24": 205, "2026-05-25": 231, "2026-05-27": 283, "2026-05-30": 361, "2026-06-01": 196, "2026-06-04": 274, "2026-06-06": 326, "2026-06-07": 352, "2026-06-09": 404, "2026-06-10": 430, "2026-06-12": 482, "2026-06-14": 534, "2026-06-15": 560, "2026-06-17": 612, "2026-06-18": 638, "2026-06-20": 690, "2026-06-23": 768, "2026-06-25": 820, "2026-06-26": 846, "2026-06-28": 898, "2026-07-01": 766, "2026-07-03": 818, "2026-07-04": 844, "2026-07-06": 896, "2026-07-08": 948, "2026-07-09": 974, "2026-07-11": 1026, "2026-07-12": 1052, "2026-07-14": 1104, "2026-07-16": 1156, "2026-07-17": 1182, "2026-07-19": 1234, "2026-07-20": 1260, "2026-07-22": 1312, "2026-07-25": 1390, "2026-07-27": 1442, "2026-07-28": 1468, "2026-07-30": 120, "2026-07-31": 146, "2026-08-01": 1355, "2026-08-02": 1381, "2026-08-04": 1433, "2026-08-05": 1459, "2026-08-07": 1511, "2026-08-09": 163, "2026-08-10": 189, "2026-08-12": 241, "2026-08-13": 267, "2026-08-15": 319, "2026-08-18": 397, "2026-08-20": 449, "2026-08-21": 475, "2026-08-23": 527, "2026-08-24": 553, "2026-08-26": 605, "2026-08-28": 657, "2026-08-29": 683, "2026-08-31": 735, "2026-09-02": 570, "2026-09-03": 596, "2026-09-05": 648, "2026-09-06": 674, "2026-09-08": 726, "2026-09-11": 804, "2026-09-13": 856, "2026-09-14": 882, "2026-09-16": 934, "2026-09-19": 1012, "2026-09-21": 1064, "2026-09-22": 1090, "2026-09-24": 1142, "2026-09-25": 1168, "2026-09-27": 1220, "2026-09-29": 1272, "2026-09-30": 1298, "2026-10-02": 1140, "2026-10-05": 1218, "2026-10-07": 1270, "2026-10-08": 1296, "2026-10-10": 1348, "2026-10-13": 1426, "2026-10-15": 1478, "2026-10-16": 1504, "2026-10-18": 156, "2026-10-19": 182, "2026-10-21": 234, "2026-10-23": 286, "2026-10-24": 312, "2026-10-26": 364, "2026-10-27": 390, "2026-10-29": 442, "2026-11-01": 439, "2026-11-03": 514, "2026-11-06": 627, "2026-11-08": 703, "2026-11-09": 740, "2026-11-11": 816, "2026-11-12": 854, "2026-11-14": 929, "2026-11-16": 1004, "2026-11-17": 1042, "2026-11-19": 1117, "2026-11-20": 1155, "2026-11-22": 1231, "2026-11-25": 1344, "2026-11-27": 1419, "2026-11-28": 1457, "2026-11-30": 1532, "2026-12-02": 899, "2026-12-03": 925, "2026-12-05": 977, "2026-12-06": 1003, "2026-12-08": 1055, "2026-12-10": 1107, "2026-12-11": 1133, "2026-12-13": 1185, "2026-12-14": 1211, "2026-12-16": 1263, "2026-12-18": 1315, "2026-12-19": 1341, "2026-12-21": 1393, "2026-12-22": 1419, "2026-12-24": 1471}, "busiest_day": {"date": "2026-11-14", "steps": 2140}, "busiest_month": {"month": 11, "steps": 8420, "conversations": 29}, "peak_hour": 22, "busiest_weekday": 3, "longest_streak": {"days": 19, "start": "2026-10-28", "end": "2026-11-15"}}, "arsenal": {"top_tools": [{"name": "run_command", "count": 3420}, {"name": "read_file", "count": 2690}, {"name": "edit_file", "count": 1840}, {"name": "write_file", "count": 920}, {"name": "call_mcp_tool", "count": 380}, {"name": "manage_task", "count": 290}, {"name": "search_web", "count": 175}, {"name": "browser", "count": 64}], "total_tool_calls": 9779, "commands_run": 3420, "files_read": 2690, "files_edited": 1840, "files_written": 920, "mcp_calls": 380, "web_searches": 175, "mcp_servers": ["cloudflare", "supabase_mcp", "netlify", "notion-mcp-server", "github"], "subagent_breakdown": [{"name": "image-generator", "count": 19}, {"name": "browser", "count": 9}]}, "models": {"total_turns": 2980, "top": [{"name": "Gemini 4 Hydrogen", "count": 1520}, {"name": "Gemini 4 Neon", "count": 780}, {"name": "Gemini Flash Worker", "count": 340}, {"name": "Gemini Pro Orchestrator", "count": 210}, {"name": "Claude Sonnet 5.5", "count": 130}]}, "voice": {"tr_prompts": 738, "en_prompts": 452, "tr_pct": 62.0, "en_pct": 38.0, "polite_pct": 24.5, "energy_pct": 31.2, "exclamations": 412, "questions": 286, "top_words": [{"word": "reyiz", "count": 84}, {"word": "deploy", "count": 71}, {"word": "tasarım", "count": 63}, {"word": "api", "count": 58}, {"word": "hızlı", "count": 51}, {"word": "minimal", "count": 46}, {"word": "bug", "count": 44}, {"word": "efsane", "count": 39}, {"word": "test", "count": 37}, {"word": "component", "count": 34}]}, "highlights": {"boss_fight": {"title": "Zero-Downtime Edge Migration & Real-Time Canvas Engine", "workspace": "orbital-studio", "steps": 1940, "date": "2026-11-14"}, "longest_marathon": {"title": "Realtime Shader Pipeline Refactor", "workspace": "drift-shaders", "minutes": 342, "steps": 1410, "date": "2026-04-19"}, "first_mission": {"title": "Bootstrapping Orbital Architecture", "workspace": "orbital-studio", "date": "2026-01-04"}, "latest_mission": {"title": "2026 AntiGravity Recap Launch", "workspace": "antigravity-recap", "date": "2026-12-28"}, "memorable": [{"title": "Zero-Downtime Edge Migration & Real-Time Canvas Engine", "workspace": "orbital-studio", "steps": 1940, "date": "2026-11-14"}, {"title": "Autonomous Checkout Flow & Stripe Webhooks", "workspace": "pulse-commerce", "steps": 1520, "date": "2026-03-22"}, {"title": "Realtime Shader Pipeline Refactor", "workspace": "drift-shaders", "steps": 1410, "date": "2026-04-19"}, {"title": "Cross-Platform CLI Telemetry Engine", "workspace": "nebula-cli", "steps": 1180, "date": "2026-10-08"}]}, "archetype": {"code": "midnight_polymath", "traits": {"velocity": 93, "depth": 65, "nocturnal": 72, "polymath": 76, "orchestration": 100}, "night_share_pct": 32.3, "morning_share_pct": 14.7}};
     let currentLang = "en";
     const EMBEDDED_MUSIC_URI = "";
+    let appTheme = "liquid"; // "liquid" | "thermal"
 
     let viewMode = "cinema"; // "cinema" | "bento"
     let currentSlide = 0;
     let privacyMode = false;
-    let posterTheme = "dark";
+    let posterTheme = appTheme === "liquid" ? "liquid" : "dark"; // "liquid" | "dark" | "light"
     let posterFormat = "story"; // "story" (1080x1920) | "wide" (1200x675)
 
     // Interactive Quiz State
@@ -875,7 +1078,7 @@
     let lastTick = performance.now();
 
     // Chapter Thermal Palettes (Spotify 2026 Thermal Heat-Map Inspired)
-    const CHAPTER_PALETTES = [
+    const CHAPTER_PALETTES_THERMAL = [
       { t1: "#ff6b4a", t2: "#5eead4", t3: "#818cf8" }, // 01 Cover
       { t1: "#38e8ff", t2: "#f472b6", t3: "#a78bfa" }, // 02 Scale
       { t1: "#fb923c", t2: "#f43f5e", t3: "#c084fc" }, // 03 Tokens
@@ -887,6 +1090,22 @@
       { t1: "#5eead4", t2: "#ff6b4a", t3: "#c084fc" }, // 09 3D Holo Archetype
       { t1: "#ff6b4a", t2: "#5eead4", t3: "#818cf8" }, // 10 Poster Studio
     ];
+
+    // Chapter Liquid Glass Palettes (Apple Keynote / iOS 26 Prism Light)
+    const CHAPTER_PALETTES_LIQUID = [
+      { t1: "#4f46e5", t2: "#06b6d4", t3: "#ec4899" }, // 01 Cover Prism
+      { t1: "#2563eb", t2: "#ec4899", t3: "#8b5cf6" }, // 02 Scale Electric
+      { t1: "#ea580c", t2: "#e11d48", t3: "#7c3aed" }, // 03 Tokens Solar
+      { t1: "#7c3aed", t2: "#0284c7", t3: "#14b8a6" }, // 04 Project Quiz
+      { t1: "#d97706", t2: "#ef4444", t3: "#4f46e5" }, // 05 Clock + Heatmap
+      { t1: "#059669", t2: "#0284c7", t3: "#7c3aed" }, // 06 Arsenal & Minds
+      { t1: "#db2777", t2: "#f97316", t3: "#8b5cf6" }, // 07 Word Quiz
+      { t1: "#2563eb", t2: "#0d9488", t3: "#f43f5e" }, // 08 Hall of Fame
+      { t1: "#4f46e5", t2: "#06b6d4", t3: "#f43f5e" }, // 09 Liquid Crystal Card
+      { t1: "#4f46e5", t2: "#ec4899", t3: "#06b6d4" }, // 10 Poster Studio
+    ];
+
+    const activePalettes = () => appTheme === "liquid" ? CHAPTER_PALETTES_LIQUID : CHAPTER_PALETTES_THERMAL;
 
     const I18N = {
       tr: {
@@ -976,6 +1195,7 @@
         s10Kicker: "10 // PAYLAŞIM STÜDYOSU",
         s10Title: "2026 Kartını",
         s10Serif: "indir & paylaş.",
+        s10Liquid: "Liquid Glass",
         s10Dark: "Termal Koyu",
         s10Light: "Sıcak Kağıt",
         s10Story: "9:16 Story",
@@ -1074,6 +1294,7 @@
         s10Kicker: "10 // SHARE STUDIO",
         s10Title: "Export your",
         s10Serif: "2026 card.",
+        s10Liquid: "Liquid Glass",
         s10Dark: "Thermal Dark",
         s10Light: "Warm Paper",
         s10Story: "9:16 Story",
@@ -1310,7 +1531,7 @@
         }
       }
 
-      // Draw Organic Topographic Contours on Phone Frame Canvas
+      // Draw Live Audio-Reactive Background on Phone Frame Canvas
       if (viewMode === "cinema") {
         const frame = document.getElementById("phoneFrame");
         const W = frame.clientWidth;
@@ -1318,36 +1539,71 @@
         if (W > 0 && H > 0) {
           pointerX += (targetPX - pointerX) * 0.07;
           pointerY += (targetPY - pointerY) * 0.07;
-          topoPhase += 0.008 + audioEnergy * 0.025;
+          topoPhase += 0.008 + audioEnergy * 0.028;
 
           topoCtx.clearRect(0, 0, W, H);
-          const pal = CHAPTER_PALETTES[currentSlide % CHAPTER_PALETTES.length];
-          const rings = 11;
-          const cx = W * (0.35 + pointerX * 0.3);
-          const cy = H * (0.28 + pointerY * 0.34);
+          const pal = activePalettes()[currentSlide % 10];
 
-          for (let r = 0; r < rings; r++) {
-            const baseR = 46 + r * 38 + audioEnergy * (22 + r * 3);
-            topoCtx.beginPath();
-            const pts = 72;
-            for (let i = 0; i <= pts; i++) {
-              const a = (i / pts) * Math.PI * 2;
-              const n1 = Math.sin(a * 3 + topoPhase + r * 0.42) * (16 + audioEnergy * 24);
-              const n2 = Math.cos(a * 5 - topoPhase * 0.8 + r * 0.25) * (9 + audioEnergy * 12);
-              const n3 = Math.sin(a * 2 + topoPhase * 0.5 + currentSlide) * 14;
-              const rad = baseR + n1 + n2 + n3;
-              const x = cx + Math.cos(a) * rad * 1.05;
-              const y = cy + Math.sin(a) * rad * 1.32;
-              if (i === 0) topoCtx.moveTo(x, y);
-              else topoCtx.lineTo(x, y);
+          if (appTheme === "liquid") {
+            // APPLE KEYNOTE / LIQUID GLASS 2026: Luminous flowing silk aurora + refractive caustic lenses
+            const orbs = [
+              { x: W * (0.22 + Math.sin(topoPhase * 0.7) * 0.16 + (pointerX - 0.5) * 0.18), y: H * (0.18 + Math.cos(topoPhase * 0.6) * 0.10), r: W * (0.64 + audioEnergy * 0.24), c: pal.t1, a: 0.34 + audioEnergy * 0.18 },
+              { x: W * (0.82 + Math.cos(topoPhase * 0.55) * 0.14 - (pointerX - 0.5) * 0.14), y: H * (0.48 + Math.sin(topoPhase * 0.8) * 0.14), r: W * (0.60 + audioEnergy * 0.22), c: pal.t2, a: 0.30 + audioEnergy * 0.16 },
+              { x: W * (0.36 + Math.sin(topoPhase * 0.9 + 1.4) * 0.18), y: H * (0.86 + Math.cos(topoPhase * 0.5) * 0.09 + (pointerY - 0.5) * 0.12), r: W * (0.66 + audioEnergy * 0.25), c: pal.t3, a: 0.28 + audioEnergy * 0.16 },
+            ];
+            orbs.forEach((o) => {
+              const g = topoCtx.createRadialGradient(o.x, o.y, 4, o.x, o.y, o.r);
+              g.addColorStop(0, o.c);
+              g.addColorStop(1, "rgba(255,255,255,0)");
+              topoCtx.globalAlpha = o.a;
+              topoCtx.fillStyle = g;
+              topoCtx.beginPath();
+              topoCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+              topoCtx.fill();
+            });
+
+            // Subtle Apple-style luminous silk ribbon waves & glass caustic rings
+            const cx = W * (0.38 + pointerX * 0.24);
+            const cy = H * (0.34 + pointerY * 0.26);
+            for (let k = 0; k < 5; k++) {
+              const rad = 52 + k * 56 + audioEnergy * (34 + k * 6);
+              topoCtx.beginPath();
+              topoCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+              topoCtx.strokeStyle = "#ffffff";
+              topoCtx.globalAlpha = 0.28 - k * 0.035 + audioEnergy * 0.14;
+              topoCtx.lineWidth = k === 0 ? 2.2 : 1.2;
+              topoCtx.stroke();
             }
-            topoCtx.closePath();
-            topoCtx.strokeStyle = r % 3 === 0 ? pal.t1 : (r % 3 === 1 ? pal.t2 : pal.t3);
-            topoCtx.globalAlpha = 0.075 + (r / rings) * 0.09 + audioEnergy * 0.09;
-            topoCtx.lineWidth = r % 4 === 0 ? 1.5 : 0.9;
-            topoCtx.stroke();
+            topoCtx.globalAlpha = 1;
+          } else {
+            // SPOTIFY 2026 THERMAL TOPOGRAPHIC CONTOURS
+            const rings = 11;
+            const cx = W * (0.35 + pointerX * 0.3);
+            const cy = H * (0.28 + pointerY * 0.34);
+
+            for (let r = 0; r < rings; r++) {
+              const baseR = 46 + r * 38 + audioEnergy * (22 + r * 3);
+              topoCtx.beginPath();
+              const pts = 72;
+              for (let i = 0; i <= pts; i++) {
+                const a = (i / pts) * Math.PI * 2;
+                const n1 = Math.sin(a * 3 + topoPhase + r * 0.42) * (16 + audioEnergy * 24);
+                const n2 = Math.cos(a * 5 - topoPhase * 0.8 + r * 0.25) * (9 + audioEnergy * 12);
+                const n3 = Math.sin(a * 2 + topoPhase * 0.5 + currentSlide) * 14;
+                const rad = baseR + n1 + n2 + n3;
+                const x = cx + Math.cos(a) * rad * 1.05;
+                const y = cy + Math.sin(a) * rad * 1.32;
+                if (i === 0) topoCtx.moveTo(x, y);
+                else topoCtx.lineTo(x, y);
+              }
+              topoCtx.closePath();
+              topoCtx.strokeStyle = r % 3 === 0 ? pal.t1 : (r % 3 === 1 ? pal.t2 : pal.t3);
+              topoCtx.globalAlpha = 0.075 + (r / rings) * 0.09 + audioEnergy * 0.09;
+              topoCtx.lineWidth = r % 4 === 0 ? 1.5 : 0.9;
+              topoCtx.stroke();
+            }
+            topoCtx.globalAlpha = 1;
           }
-          topoCtx.globalAlpha = 1;
         }
       }
       requestAnimationFrame(drawTopoFrame);
@@ -1380,6 +1636,11 @@
     function buildMiniClockSVG(hourly, peakHour) {
       const maxV = Math.max(...hourly, 1);
       const cx = 110, cy = 110, rIn = 34, rMax = 48;
+      const isLiq = appTheme === "liquid";
+      const dimLine = isLiq ? "rgba(11,14,24,0.16)" : "rgba(255,255,255,0.22)";
+      const ringLine = isLiq ? "rgba(11,14,24,0.12)" : "rgba(255,255,255,0.08)";
+      const txtMain = isLiq ? "#0b0e18" : "#faf8f5";
+      const txtSub = isLiq ? "rgba(11,14,24,0.55)" : "rgba(250,248,245,0.55)";
       let lines = "";
       for (let h = 0; h < 24; h++) {
         const a = (h / 24) * Math.PI * 2 - Math.PI / 2;
@@ -1388,14 +1649,14 @@
         const x1 = cx + Math.cos(a) * rIn, y1 = cy + Math.sin(a) * rIn;
         const x2 = cx + Math.cos(a) * (rIn + len), y2 = cy + Math.sin(a) * (rIn + len);
         const peak = h === peakHour;
-        lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${peak ? 'var(--t1)' : (v/maxV > 0.5 ? 'var(--t2)' : 'rgba(255,255,255,0.22)')}" stroke-width="${peak ? 4.5 : 2.8}" stroke-linecap="round"/>`;
+        lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${peak ? 'var(--t1)' : (v/maxV > 0.5 ? 'var(--t2)' : dimLine)}" stroke-width="${peak ? 4.5 : 2.8}" stroke-linecap="round"/>`;
       }
       return `
         <svg viewBox="0 0 220 220" style="width:176px;height:176px;display:block;margin:0 auto;">
-          <circle cx="${cx}" cy="${cy}" r="${rIn + rMax}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2 5"/>
+          <circle cx="${cx}" cy="${cy}" r="${rIn + rMax}" fill="none" stroke="${ringLine}" stroke-dasharray="2 5"/>
           ${lines}
-          <text x="${cx}" y="${cy + 2}" text-anchor="middle" fill="#faf8f5" font-family="Bricolage Grotesque, sans-serif" font-size="22" font-weight="800">${String(peakHour).padStart(2,"0")}:00</text>
-          <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="rgba(250,248,245,0.55)" font-family="JetBrains Mono, monospace" font-size="8">${esc(t().s5Peak)}</text>
+          <text x="${cx}" y="${cy + 2}" text-anchor="middle" fill="${txtMain}" font-family="Plus Jakarta Sans, Bricolage Grotesque, sans-serif" font-size="22" font-weight="800">${String(peakHour).padStart(2,"0")}:00</text>
+          <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="${txtSub}" font-family="JetBrains Mono, monospace" font-size="8">${esc(t().s5Peak)}</text>
         </svg>
       `;
     }
@@ -1513,12 +1774,12 @@
         <div class="r3 glass-card">
           <div style="display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin-bottom:12px;">
             <div style="width:${pCache.toFixed(1)}%;background:var(--t2);"></div>
-            <div style="width:${pIn.toFixed(1)}%;background:#faf8f5;"></div>
+            <div style="width:${pIn.toFixed(1)}%;background:var(--text);"></div>
             <div style="width:${pOut.toFixed(1)}%;background:var(--t1);"></div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-family:var(--font-mono);font-size:10.5px;">
             <div><span style="color:var(--t2);">● ${t().s3CacheLbl}</span><br/><strong>${fmtCompact(tk.cache_read_tokens)}</strong></div>
-            <div><span style="color:#faf8f5;">● ${t().s3Input}</span><br/><strong>${fmtCompact(tk.input_tokens)}</strong></div>
+            <div><span style="color:var(--text);">● ${t().s3Input}</span><br/><strong>${fmtCompact(tk.input_tokens)}</strong></div>
             <div><span style="color:var(--t1);">● ${t().s3Output}</span><br/><strong>${fmtCompact(tk.output_tokens)}</strong></div>
           </div>
         </div>
@@ -1813,9 +2074,12 @@
         </div>
 
         <div class="r3" data-interactive="1">
-          <div class="opt-pills">
+          <div class="opt-pills-3">
+            <button class="opt-pill ${posterTheme==='liquid'?'active':''}" onclick="setPosterTheme('liquid')">${t().s10Liquid}</button>
             <button class="opt-pill ${posterTheme==='dark'?'active':''}" onclick="setPosterTheme('dark')">${t().s10Dark}</button>
             <button class="opt-pill ${posterTheme==='light'?'active':''}" onclick="setPosterTheme('light')">${t().s10Light}</button>
+          </div>
+          <div class="opt-pills">
             <button class="opt-pill ${posterFormat==='story'?'active':''}" onclick="setPosterFormat('story')">${t().s10Story}</button>
             <button class="opt-pill ${posterFormat==='wide'?'active':''}" onclick="setPosterFormat('wide')">${t().s10Wide}</button>
           </div>
@@ -1845,47 +2109,69 @@
       const ctx = canvas.getContext("2d");
 
       const dark = posterTheme === "dark";
-      const bg = dark ? "#161619" : "#f5f1e8";
-      const cardBg = dark ? "rgba(255,255,255,0.06)" : "rgba(18,18,22,0.055)";
-      const border = dark ? "rgba(255,255,255,0.14)" : "rgba(18,18,22,0.14)";
-      const fg = dark ? "#faf8f5" : "#151518";
-      const muted = dark ? "rgba(250,248,245,0.62)" : "rgba(21,21,24,0.62)";
-      const c1 = dark ? "#ff6b4a" : "#e14824";
-      const c2 = dark ? "#5eead4" : "#0f766e";
-      const c3 = dark ? "#a78bfa" : "#6d28d9";
+      const liq = posterTheme === "liquid";
+      const bg = liq ? "#eef3fc" : (dark ? "#161619" : "#f5f1e8");
+      const cardBg = liq ? "rgba(255,255,255,0.68)" : (dark ? "rgba(255,255,255,0.06)" : "rgba(18,18,22,0.055)");
+      const border = liq ? "rgba(255,255,255,0.94)" : (dark ? "rgba(255,255,255,0.14)" : "rgba(18,18,22,0.14)");
+      const fg = dark ? "#faf8f5" : "#0b0e18";
+      const muted = dark ? "rgba(250,248,245,0.62)" : "rgba(11,14,24,0.60)";
+      const c1 = liq ? "#4f46e5" : (dark ? "#ff6b4a" : "#e14824");
+      const c2 = liq ? "#06b6d4" : (dark ? "#5eead4" : "#0f766e");
+      const c3 = liq ? "#ec4899" : (dark ? "#a78bfa" : "#6d28d9");
 
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Thermal rim glows
-      const g1 = ctx.createRadialGradient(W * 0.2, H * 0.06, 20, W * 0.2, H * 0.06, W * 0.8);
-      g1.addColorStop(0, dark ? "rgba(255,107,74,0.34)" : "rgba(255,107,74,0.18)");
-      g1.addColorStop(1, "transparent");
-      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
-
-      const g2 = ctx.createRadialGradient(W * 0.85, H * 0.92, 20, W * 0.85, H * 0.92, W * 0.85);
-      g2.addColorStop(0, dark ? "rgba(94,234,212,0.28)" : "rgba(15,118,110,0.14)");
-      g2.addColorStop(1, "transparent");
-      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-
-      // Baked Topographic Contour Lines
-      for (let r = 0; r < 10; r++) {
-        ctx.beginPath();
-        const radBase = (wide ? 90 : 120) + r * (wide ? 54 : 78);
-        for (let i = 0; i <= 80; i++) {
-          const a = (i / 80) * Math.PI * 2;
-          const rad = radBase + Math.sin(a * 3 + r * 0.5) * 32 + Math.cos(a * 5 - r * 0.3) * 16;
-          const x = W * 0.65 + Math.cos(a) * rad;
-          const y = H * 0.42 + Math.sin(a) * rad * 1.15;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      if (liq) {
+        // Apple Liquid Glass Luminous Mesh Aurora Orbs
+        const orbs = [
+          [W * 0.16, H * 0.12, W * 0.85, "rgba(79,70,229,0.28)"],
+          [W * 0.88, H * 0.34, W * 0.78, "rgba(6,182,212,0.28)"],
+          [W * 0.28, H * 0.88, W * 0.85, "rgba(236,72,153,0.24)"],
+        ];
+        orbs.forEach(([ox, oy, orad, col]) => {
+          const g = ctx.createRadialGradient(ox, oy, 10, ox, oy, orad);
+          g.addColorStop(0, col); g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        });
+        // Crisp luminous glass caustic rings
+        for (let k = 0; k < 4; k++) {
+          ctx.beginPath();
+          ctx.arc(W * 0.72, H * 0.26, (wide ? 120 : 180) + k * 115, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255,255,255,0.48)";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
         }
-        ctx.closePath();
-        ctx.strokeStyle = r % 2 === 0 ? c1 : c2;
-        ctx.globalAlpha = dark ? 0.14 : 0.12;
-        ctx.lineWidth = 2;
-        ctx.stroke();
+      } else {
+        // Thermal rim glows + Topographic Contour Lines
+        const g1 = ctx.createRadialGradient(W * 0.2, H * 0.06, 20, W * 0.2, H * 0.06, W * 0.8);
+        g1.addColorStop(0, dark ? "rgba(255,107,74,0.34)" : "rgba(255,107,74,0.18)");
+        g1.addColorStop(1, "transparent");
+        ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+        const g2 = ctx.createRadialGradient(W * 0.85, H * 0.92, 20, W * 0.85, H * 0.92, W * 0.85);
+        g2.addColorStop(0, dark ? "rgba(94,234,212,0.28)" : "rgba(15,118,110,0.14)");
+        g2.addColorStop(1, "transparent");
+        ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+        for (let r = 0; r < 10; r++) {
+          ctx.beginPath();
+          const radBase = (wide ? 90 : 120) + r * (wide ? 54 : 78);
+          for (let i = 0; i <= 80; i++) {
+            const a = (i / 80) * Math.PI * 2;
+            const rad = radBase + Math.sin(a * 3 + r * 0.5) * 32 + Math.cos(a * 5 - r * 0.3) * 16;
+            const x = W * 0.65 + Math.cos(a) * rad;
+            const y = H * 0.42 + Math.sin(a) * rad * 1.15;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = r % 2 === 0 ? c1 : c2;
+          ctx.globalAlpha = dark ? 0.14 : 0.12;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
       }
-      ctx.globalAlpha = 1;
 
       const d = RECAP_DATA;
       const archMeta = t().archetypes[d.archetype.code] || t().archetypes.zero_g_builder;
@@ -2070,10 +2356,16 @@
        CONTROLLER & INTERACTIONS
        ============================================================ */
     function applyPalette(idx) {
-      const p = CHAPTER_PALETTES[idx % CHAPTER_PALETTES.length];
+      const p = activePalettes()[idx % 10];
       document.documentElement.style.setProperty("--t1", p.t1);
       document.documentElement.style.setProperty("--t2", p.t2);
       document.documentElement.style.setProperty("--t3", p.t3);
+    }
+
+    function setAppTheme(th) {
+      appTheme = th;
+      posterTheme = th === "liquid" ? "liquid" : "dark";
+      render();
     }
 
     function updateHudButtons() {
@@ -2107,6 +2399,9 @@
 
     function render() {
       document.documentElement.lang = currentLang;
+      document.body.classList.toggle("theme-liquid", appTheme === "liquid");
+      document.getElementById("btnThemeLiquid").classList.toggle("active", appTheme === "liquid");
+      document.getElementById("btnThemeThermal").classList.toggle("active", appTheme === "thermal");
       document.getElementById("brandYear").textContent = RECAP_DATA.meta.year;
       document.getElementById("demoBadge").classList.toggle("hidden", !RECAP_DATA.meta.is_demo);
       document.getElementById("btnCinema").textContent = t().reel;
@@ -2218,6 +2513,8 @@
     /* ============================================================
        EVENTS (Tap Left/Right Story, Swipe, Keyboard, Pointer Warp)
        ============================================================ */
+    document.getElementById("btnThemeLiquid").onclick = () => setAppTheme("liquid");
+    document.getElementById("btnThemeThermal").onclick = () => setAppTheme("thermal");
     document.getElementById("btnCinema").onclick = () => setViewMode("cinema");
     document.getElementById("btnBento").onclick = () => setViewMode("bento");
     document.getElementById("btnTr").onclick = () => { currentLang = "tr"; render(); };

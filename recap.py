@@ -955,6 +955,7 @@ def render_html(
     stats: dict,
     default_lang: str = "tr",
     music_data_uri: str | None = None,
+    default_theme: str = "liquid",
 ) -> str:
     tpl = template_path.read_text(encoding="utf-8")
     # Escape </script> safely inside embedded JSON
@@ -962,6 +963,7 @@ def render_html(
     html = tpl.replace("__RECAP_DATA_JSON__", payload)
     html = html.replace("__DEFAULT_LANG__", json.dumps(default_lang))
     html = html.replace("__MUSIC_DATA_URI__", json.dumps(music_data_uri or ""))
+    html = html.replace("__DEFAULT_THEME__", json.dumps(default_theme))
     return html
 
 
@@ -1026,6 +1028,7 @@ def main():
     )
     parser.add_argument("--year", type=int, default=2026, help="Target year (default: 2026)")
     parser.add_argument("--lang", choices=["tr", "en"], default="tr", help="Initial UI language (default: tr)")
+    parser.add_argument("--theme", choices=["liquid", "thermal"], default="liquid", help="Initial visual theme: liquid (Apple Liquid Glass) or thermal (Spotify Topographic)")
     parser.add_argument("--data-dir", type=Path, default=None, help="Path to ~/.gemini/antigravity")
     parser.add_argument("--out-dir", type=Path, default=None, help="Output directory (default: ./output)")
     parser.add_argument("--name", type=str, default=None, help="Display name/handle on your recap")
@@ -1057,14 +1060,20 @@ def main():
 
     music_uri = load_music_data_uri(args.music) if args.music else None
     json_path.write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
-    html_content = render_html(template_path, stats, default_lang=args.lang, music_data_uri=music_uri)
+    html_content = render_html(
+        template_path,
+        stats,
+        default_lang=args.lang,
+        music_data_uri=music_uri,
+        default_theme=args.theme,
+    )
     html_path.write_text(html_content, encoding="utf-8")
 
     if args.build_docs:
         docs_dir = repo_root / "docs"
         docs_dir.mkdir(parents=True, exist_ok=True)
         demo_stats = build_demo_stats(args.year)
-        docs_html = render_html(template_path, demo_stats, default_lang="en")
+        docs_html = render_html(template_path, demo_stats, default_lang="en", default_theme="liquid")
         (docs_dir / "index.html").write_text(docs_html, encoding="utf-8")
         print(f"  Built GitHub Pages demo -> {docs_dir / 'index.html'}")
 
