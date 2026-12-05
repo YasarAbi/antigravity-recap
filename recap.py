@@ -1032,7 +1032,8 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=None, help="Path to ~/.gemini/antigravity")
     parser.add_argument("--out-dir", type=Path, default=None, help="Output directory (default: ./output)")
     parser.add_argument("--name", type=str, default=None, help="Display name/handle on your recap")
-    parser.add_argument("--music", type=Path, default=None, help="Optional local MP3/WAV/OGG track to embed for audio-reactive playback")
+    parser.add_argument("--music", type=Path, default=None, help="Custom local MP3/WAV/OGG track (defaults to bundled running_toward_the_sun.mp3)")
+    parser.add_argument("--no-music", action="store_true", help="Disable bundled default soundtrack (use built-in ambient synth instead)")
     parser.add_argument("--demo", action="store_true", help="Generate with demo data instead of local history")
     parser.add_argument("--no-open", action="store_true", help="Do not automatically open the HTML in browser")
     parser.add_argument("--build-docs", action="store_true", help="Also build docs/index.html with demo data for GitHub Pages")
@@ -1058,7 +1059,16 @@ def main():
     json_path = out_dir / f"recap-{args.year}.json"
     html_path = out_dir / f"recap-{args.year}.html"
 
-    music_uri = load_music_data_uri(args.music) if args.music else None
+    default_track = repo_root / "docs" / "running_toward_the_sun.mp3"
+    if args.no_music:
+        music_uri = None
+    elif args.music:
+        music_uri = load_music_data_uri(args.music)
+    elif default_track.exists():
+        music_uri = load_music_data_uri(default_track)
+    else:
+        music_uri = None
+
     json_path.write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
     html_content = render_html(
         template_path,
@@ -1073,7 +1083,14 @@ def main():
         docs_dir = repo_root / "docs"
         docs_dir.mkdir(parents=True, exist_ok=True)
         demo_stats = build_demo_stats(args.year)
-        docs_html = render_html(template_path, demo_stats, default_lang="en", default_theme="liquid")
+        docs_music = "./running_toward_the_sun.mp3" if default_track.exists() else ""
+        docs_html = render_html(
+            template_path,
+            demo_stats,
+            default_lang="en",
+            music_data_uri=docs_music,
+            default_theme="liquid",
+        )
         (docs_dir / "index.html").write_text(docs_html, encoding="utf-8")
         print(f"  Built GitHub Pages demo -> {docs_dir / 'index.html'}")
 
