@@ -13,6 +13,16 @@
 
 [Canlı İnteraktif Demo](https://yasarabi.github.io/antigravity-recap/) *(tarayıcı içi `JSON` yükleme destekli — verilerin asla cihazından dışarı çıkmaz)*
 
+<br />
+
+<p align="center">
+  <img src="assets/screenshots/preview-cover.jpg" width="248" alt="AntiGravity Recap 2026 Kapak — Liquid Glass" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/preview-tokens.jpg" width="248" alt="Token Evreni — Milyarlık bağlam gücü" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/preview-missions.jpg" width="248" alt="Onur Listesi — Unutulmaz görevler" />
+</p>
+
 </div>
 
 ---

@@ -13,6 +13,16 @@
 
 [Live Interactive Demo](https://yasarabi.github.io/antigravity-recap/) *(client-side `JSON` loader included — your data never leaves your browser)*
 
+<br />
+
+<p align="center">
+  <img src="assets/screenshots/preview-cover.jpg" width="248" alt="AntiGravity Recap 2026 Cover — Liquid Glass" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/preview-tokens.jpg" width="248" alt="Token Universe — Billion-scale context flow" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/preview-missions.jpg" width="248" alt="Hall of Fame — Unforgettable missions" />
+</p>
+
 </div>
 
 ---
